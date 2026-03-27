@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Advanced Pro Ultra Max Quiz (V2) – জলবায়ু শিক্ষা MCQ</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --card: #121933;
+    --text: #eaf2ff;
+    --muted: #9fb3d6;
+    --accent: #6ea8fe;
+    --good: #1fbf75;
+    --bad: #ff5b5b;
+    --warn: #f0ad4e;
+    --border: #243052;
+  }
+  [data-theme="light"] {
+    --bg: #f7fbff;
+    --card: #ffffff;
+    --text: #081333;
+    --muted: #415a77;
+    --accent: #0d6efd;
+    --good: #198754;
+    --bad: #dc3545;
+    --warn: #fd7e14;
+    --border: #e6eef7;
+  }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Noto Sans Bengali', 'Noto Sans', Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 1100px; margin: 24px auto; padding: 16px;
+  }
+  .toolbar {
+    display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+    gap: 10px; margin-bottom: 16px;
+  }
+  .toolbar button, .toolbar select {
+    padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); cursor: pointer;
+  }
+  .toolbar button:hover { filter: brightness(1.05); }
+  .panel {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 16px; margin-bottom: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.18);
+  }
+  .header {
+    display:flex; align-items:center; justify-content:space-between; gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title { font-size: clamp(20px, 3vw, 32px); font-weight: 800; }
+  .muted { color: var(--muted); }
+  .progress-wrap { width: 100%; background: linear-gradient(90deg, rgba(110,168,254,.15), rgba(31,191,117,.15));
+    height: 12px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+  .progress {
+    height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--good));
+    transition: width .3s ease;
+  }
+  .question-card {
+    border: 1px dashed var(--border); border-radius: 16px; padding: 16px; margin-top: 8px;
+  }
+  .qid { font-weight: 700; letter-spacing: .5px; }
+  .qtext { font-size: 18px; margin-top: 6px; white-space: pre-wrap; }
+  .options { display: grid; gap: 10px; margin-top: 12px; }
+  .opt {
+    padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+    display: flex; gap: 12px; align-items: start; background: rgba(0,0,0,.03);
+  }
+  .opt input { transform: translateY(3px); }
+  .opt.correct { border-color: var(--good); background: rgba(31,191,117,.08); }
+  .opt.wrong { border-color: var(--bad); background: rgba(220,53,69,.08); }
+  .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); }
+  .feedback.good { border-color: var(--good); }
+  .feedback.bad { border-color: var(--bad); }
+  .nav {
+    display:flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;
+  }
+  .nav button {
+    padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text);
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 320px; gap: 16px;
+  }
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .sidebar .section { margin-bottom: 16px; }
+  .pill { display:inline-block; padding: 6px 10px; border-radius: 999px; background: rgba(110,168,254,.12); border: 1px solid var(--border); margin: 2px; font-size: 12px; }
+  .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 2px 6px; border: 1px solid var(--border); border-radius:8px; }
+  .sr-only { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+</style>
+</head>
+<body data-theme="dark">
+<div class="container">
+  <div class="panel header">
+    <div>
+      <div class="title">Advanced Pro Ultra Max Quiz — জলবায়ু শিক্ষা MCQ</div>
+      <div class="muted">V2 টেমপ্লেট · অটো-সেভ · এক্সপোর্ট · রিভিউ · কিবোর্ড ন্যাভ · ডার্ক/লাইট</div>
+    </div>
+    <div class="toolbar" role="group" aria-label="Quiz toolbar">
+      <button id="toggleTheme" title="ডার্ক/লাইট মোড">🌓 থিম</button>
+      <button id="shuffleBtn" title="প্রশ্ন এলোমেলো">🔀 শাফল</button>
+      <button id="resetBtn" title="রিসেট">♻️ রিসেট</button>
+      <button id="reviewBtn" title="ভুলগুলো রিভিউ">🔎 রিভিউ</button>
+      <button id="exportBtn" title="ফলাফল এক্সপোর্ট (JSON)">📤 এক্সপোর্ট</button>
+      <select id="fontScale" title="ফন্ট সাইজ">
+        <option value="1">ফন্ট: 100%</option>
+        <option value="1.1">ফন্ট: 110%</option>
+        <option value="1.2">ফন্ট: 120%</option>
+        <option value="1.3">ফন্ট: 130%</option>
+      </select>
+      <button id="printBtn" title="প্রিন্ট/পিডিএফ">🖨️ প্রিন্ট</button>
+    </div>
+    <div class="progress-wrap" aria-hidden="true"><div class="progress" id="progress"></div></div>
+  </div>
+
+  <div class="grid">
+    <main>
+      <div id="quiz"></div>
+      <div class="nav">
+        <button id="prevBtn" class="kbd" title="পূর্ববর্তী (←)">← পূর্ববর্তী</button>
+        <button id="nextBtn" class="kbd" title="পরবর্তী (→)">পরবর্তী →</button>
+        <button id="submitBtn" class="kbd" title="সব সাবমিট (Enter)">✅ সাবমিট</button>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="panel section" id="status">
+        <strong>অবস্থা:</strong>
+        <div>উত্তর দেওয়া: <span id="answered">0</span> / <span id="total">0</span></div>
+        <div>সঠিক: <span id="correct">0</span> · ভুল: <span id="wrong">0</span></div>
+        <div>স্কোর: <span id="score">0%</span></div>
+      </div>
+      <div class="panel section">
+        <strong>টাইমার</strong>
+        <div style="margin-top:6px;">
+          <span id="timer" class="pill" aria-live="polite">00:00</span>
+        </div>
+        <div class="nav" style="margin-top:8px;">
+          <button id="startTimer">▶️ শুরু</button>
+          <button id="pauseTimer">⏸️ পজ</button>
+          <button id="resetTimer">⏱️ রিসেট</button>
+        </div>
+      </div>
+      <div class="panel section">
+        <strong>প্রশ্ন ন্যাভিগেশন</strong>
+        <div id="indexNav" style="margin-top:8px;"></div>
+      </div>
+      <div class="panel section">
+        <strong>ট্যাগ/ফিল্টার</strong>
+        <div id="tagsWrap" style="margin-top:8px;"></div>
+      </div>
+      <div class="panel section">
+        <strong>কিবোর্ড শর্টকাট</strong>
+        <div class="muted" style="margin-top:6px;">
+          <div><span class="kbd">←</span>/<span class="kbd">→</span> ন্যাভ</div>
+          <div><span class="kbd">1-4</span> অপশন বাছাই</div>
+          <div><span class="kbd">Enter</span> সাবমিট</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="panel muted" style="font-size:14px;">
+    © Premium Trendz · লোকালস্টোরেজ অটো-সেভ সক্রিয়। এই ফাইল অফলাইনে কাজ করবে।
+  </div>
+</div>
+
+<script>
+  const RAW_DATA = [{"id": 1, "type": "single", "question": "একটি উপকূলীয় স্কুলের শিক্ষার্থীরা দেখছে—বর্ষায় অতিরিক্ত জোয়ার, শুষ্ক মৌসুমে লবণাক্ততা, ঘূর্ণিঝড়ের সংখ্যা বাড়ছে। শিক্ষক তাদের দিয়ে স্থানীয় তথ্য সংগ্রহ করালেন এবং শেষে জলবায়ু পরিবর্তনের ওপর প্রতিবেদন করতে বললেন। শিক্ষক ঠিক কী ধরনের প্রক্রিয়া প্রয়োগ করলেন?", "options": ["শুধু তথ্যভিত্তিক বক্তৃতা", "প্রকল্পভিত্তিক অনুসন্ধানমূলক প্রক্রিয়া", "ল্যাব-ভিত্তিক পরীক্ষণ", "কেবল পাঠ্যবইভিত্তিক লিখিত কাজ"], "answer_index": 1, "explanation": "শিক্ষার্থীরা বাস্তব তথ্য সংগ্রহ, বিশ্লেষণ ও প্রতিবেদন করছে—এটি প্রকল্পভিত্তিক/অনুসন্ধানমূলক (Project + Inquiry-based) শেখা।", "tags": ["অ্যাপ্লিকেশন", "জলবায়ু শিক্ষা"]}, {"id": 2, "type": "single", "question": "একজন শিক্ষক জলবায়ু পরিবর্তন শেখাতে গিয়ে প্রথমে বন উজাড়, কারখানার ধোঁয়া, গাড়ির ধোঁয়ার ছবি দেখালেন; তারপর এসব থেকে CO₂ বৃদ্ধির ধারণা বের করতে বললেন। শেষে তিনি প্রক্রিয়াটি সংক্ষেপে বোর্ডে লিখলেন। এই পদ্ধতি মূলত কোন ধরনের?", "options": ["ইন্ডাকটিভ (উদাহরণ থেকে নিয়মে যাওয়া)", "ডিডাকটিভ (নিয়ম থেকে উদাহরণে যাওয়া)", "কেবল বক্তৃতা পদ্ধতি", "প্রকল্প পদ্ধতি"], "answer_index": 0, "explanation": "এখানে উদাহরণ/ঘটনা দেখে শিক্ষার্থীরা সাধারণ নিয়মে পৌঁছেছে, তাই এটি ইন্ডাকটিভ পদ্ধতি।", "tags": ["পদ্ধতি"]}, {"id": 3, "type": "single", "question": "একটি জেলায় বৃষ্টির ধরন বদলে গিয়ে একদিকে হঠাৎ প্রবল বর্ষণ, অন্যদিকে দীর্ঘ খরা দেখা যাচ্ছে। স্থানীয় প্রশাসন বুঝতে পারছে না এটি সাময়িক আবহাওয়া পরিবর্তন নাকি জলবায়ু পরিবর্তনের প্রভাব। কোন মানদণ্ড ব্যবহার করলে এটিকে জলবায়ু পরিবর্তনের প্রভাব হিসেবে চিহ্নিত করা যাবে?", "options": ["কেবল একটি মৌসুম ভিন্ন থাকলে", "বহু বছর ধরে গড় তাপমাত্রা ও বৃষ্টিপাতের ধরণে স্থায়ী পরিবর্তন থাকলে", "একবার বড় বন্যা হলে", "একদিন অস্বাভাবিক তাপমাত্রা হলে"], "answer_index": 1, "explanation": "জলবায়ু পরিবর্তন হলো বহু বছরের গড় আবহাওয়ার ধরণে স্থায়ী পরিবর্তন।", "tags": ["ধারণা"]}, {"id": 4, "type": "single", "question": "শিক্ষক বললেন, “তোমরা যদি গাছ কাটার হার কমাও, বিকল্প জ্বালানি ব্যবহার করো, তাহলে জলবায়ু পরিবর্তনের ক্ষতি কিছুটা কমবে।” এখানে শিক্ষার্থীরা জলবায়ু পরিবর্তন বিষয়ে কোন ধরনের প্রয়োগ বুঝতে পারছে?", "options": ["কেবল তাত্ত্বিক জ্ঞান অর্জন", "জলবায়ু পরিবর্তন প্রশমন (Mitigation) কার্যক্রমের প্রয়োগ", "শুধুই অভিযোজন (Adaptation) কৌশল", "কেবল কৃত্রিম বৃষ্টি প্রযুক্তি"], "answer_index": 1, "explanation": "গাছ রোপণ/বন রক্ষা/ধোঁয়া কমানো ইত্যাদি কারণ কমায়—এগুলো প্রশমন (Mitigation)।", "tags": ["Mitigation"]}, {"id": 5, "type": "single", "question": "একটি ক্লাসে শিক্ষক “রোল প্লে” করালেন—\n\nকিছু শিক্ষার্থী গাছ কেটে বাড়ি বানাচ্ছে,\n\nকেউ কারখানা স্থাপন করছে,\n\nআরেক দল CO₂ বাড়ার ঝুঁকি ব্যাখ্যা করছে।\nশেষে শিক্ষক জিজ্ঞেস করলেন, “কার কাজ জলবায়ু পরিবর্তন বাড়ায়, কারটা কমায়?” এই কার্যক্রমের মূল প্রয়োগ কী?", "options": ["জ্ঞান মুখস্থ করা", "মূল্যবোধ গঠন ও আচরণগত পরিবর্তনের প্রয়োগ", "কেবল গণিতীয় দক্ষতা বৃদ্ধি", "লিখিত পরীক্ষার প্রস্তুতি"], "answer_index": 1, "explanation": "রোল প্লে শিক্ষার্থীদের মনোভাব, মূল্যবোধ ও আচরণগত সচেতনতা গড়ে তোলে।", "tags": ["আচরণ", "ভ্যালুস"]}, {"id": 6, "type": "single", "question": "গ্রীনহাউস ইফেক্ট মুখস্থ না করিয়ে শিক্ষক শিক্ষার্থীদের বললেন—বাড়ির বিদ্যুৎ বিল, গ্যাস ব্যবহার, যাতায়াতের ধরন নথিভুক্ত করে “কার্বন ফুটপ্রিন্ট” হিসাব করো। এই কার্যক্রম শেখার কোন স্তরের সবচেয়ে ভালো প্রয়োগ?", "options": ["মনে রাখা (Remembering)", "বুঝে নেওয়া (Understanding)", "প্রয়োগ ও বিশ্লেষণ (Applying + Analyzing)", "কেবল মূল্যায়ন (Evaluating)"], "answer_index": 2, "explanation": "বাস্তব তথ্য ব্যবহার করে নিজের জীবনের প্রভাব হিসাব করা মানে প্রয়োগ ও বিশ্লেষণ স্তর।", "tags": ["ব্লুমস ট্যাক্সোনমি"]}, {"id": 7, "type": "single", "question": "উপকূলীয় স্কুলে শিক্ষক জলবায়ু পরিবর্তন পড়ানোর সময় আশ্রয়কেন্দ্রের মানচিত্র, সাইক্লোন সিগন্যাল, পরিবার প্রস্তুতি ইত্যাদি শেখালেন। এটি কোন ধরনের লাইফ-স্কিল প্রয়োগ?", "options": ["কেবল পরীক্ষামুখী শিক্ষা", "দুর্যোগ ঝুঁকি হ্রাস ও প্রস্তুতিমূলক জীবনদক্ষতা", "কেবল কম্পিউটার দক্ষতা", "কেবল অর্থনীতি শিক্ষা"], "answer_index": 1, "explanation": "এগুলো দুর্যোগ ঝুঁকি হ্রাস (DRR) ও জীবনরক্ষাকারী দক্ষতা।", "tags": ["DRR", "লাইফ স্কিল"]}, {"id": 8, "type": "single", "question": "শিক্ষক শিক্ষার্থীদের দিয়ে গাছের ছায়া ও খোলা জায়গার তাপমাত্রা মাপালেন, গ্রাফ আঁকতে বললেন। ডেটা দেখে তারা বুঝল—গাছ কাটলে স্থানীয় তাপমাত্রা বাড়ে। এটি কোন ধারণার প্রয়োগ?", "options": ["কেবল বায়ুচাপ", "বন উজাড়ে স্থানীয় উষ্ণায়ন ও জলবায়ু পরিবর্তনের কারণ ব্যাখ্যা", "শুধুই আর্দ্রতা", "কেবল বজ্রপাত"], "answer_index": 1, "explanation": "গাছ তাপমাত্রা নিয়ন্ত্রণ করে; বন উজাড়ে উষ্ণতা বাড়ে—এটাই প্রয়োগ।", "tags": ["স্থানীয় উষ্ণায়ন"]}, {"id": 9, "type": "single", "question": "“গ্রিন স্কুল প্রোগ্রাম” হিসেবে একটি স্কুলে ছাদ বাগান, বৃষ্টির পানি সংরক্ষণ, সৌর প্যানেল, বর্জ্য বাছাই চালু করার প্রস্তাব দেওয়া হলো। এটি কোন স্তরের প্রয়োগ?", "options": ["ব্যক্তিগত স্তর", "পারিবারিক স্তর", "প্রাতিষ্ঠানিক/কমিউনিটি স্তর", "জাতীয় নীতিমালা স্তর"], "answer_index": 2, "explanation": "এটি স্কুল/প্রতিষ্ঠান ও কমিউনিটি পর্যায়ে পরিবর্তন আনে।", "tags": ["কমিউনিটি"]}, {"id": 10, "type": "single", "question": "শিক্ষক শিক্ষার্থীদের নিয়ে বাসস্ট্যান্ড, কারখানা, গাছ কাটা এলাকা ঘুরে দেখালেন এবং ছবি দিয়ে “কার্বন উৎস ম্যাপ” বানালেন। এটি কোন প্রয়োগ দেখায়?", "options": ["পাঠ্যবইই একমাত্র উৎস", "পাঠ্যবইয়ের ধারণাকে বাস্তব জীবনের তথ্যের সঙ্গে যুক্ত করা", "পাঠ্যবই অপ্রয়োজনীয়", "কেবল বই মুখস্থ করা"], "answer_index": 1, "explanation": "বাস্তব জীবনের তথ্যের সঙ্গে পাঠ্যবইয়ের ধারণা মিলিয়ে শেখানো হয়েছে।", "tags": ["ফিল্ডওয়ার্ক"]}, {"id": 11, "type": "single", "question": "শিক্ষক কেবল লিখিত পরীক্ষায় প্রশ্ন দিলেন: “জলবায়ু পরিবর্তনের ৫টি কারণ লিখো।” শিক্ষার্থীরা মুখস্থ করে ভালো নম্বর পেল, কিন্তু আচরণ বদলাল না। এই মূল্যায়নের সঠিক বিচার কী?", "options": ["উচ্চস্তরের চিন্তন ও আচরণ দুটোই মূল্যায়িত", "কেবল স্মরণ ও বোঝার স্তর মূল্যায়িত, আচরণ নয়", "কেবল দক্ষতা মূল্যায়িত", "কেবল মনোভাব মূল্যায়িত"], "answer_index": 1, "explanation": "শুধু কারণ লিখলে জ্ঞান মাপা হয়, আচরণগত পরিবর্তন মাপা হয় না।", "tags": ["মূল্যায়ন"]}, {"id": 12, "type": "single", "question": "শিক্ষক কেবল লেকচার ও বোর্ড লিখে পড়ালেন; প্রশ্ন করলে বললেন “মুখস্থ করো।” কোন সমালোচনা সবচেয়ে যুক্তিযুক্ত?", "options": ["সবচেয়ে ভালো পদ্ধতি, সময় বাঁচে", "সম্পূর্ণ শিক্ষার্থী-কেন্দ্রিক", "শিক্ষক-কেন্দ্রিক, তাই দক্ষতা-মূল্যবোধ উপেক্ষিত", "অনুসন্ধানভিত্তিক পদ্ধতি"], "answer_index": 2, "explanation": "এটি শিক্ষক-কেন্দ্রিক ও পরীক্ষামুখী, অংশগ্রহণমূলক নয়।", "tags": ["পেডাগজি"]}, {"id": 13, "type": "single", "question": "শুধু পোস্টার প্রতিযোগিতা করে জলবায়ু শিক্ষা সম্পন্ন হবে—এই সিদ্ধান্তকে কীভাবে মূল্যায়ন করবে?", "options": ["পূর্ণাঙ্গ শিক্ষা হয়ে যায়", "কোনো শিক্ষা হয় না", "সচেতনতা হবে, কিন্তু জ্ঞান-দক্ষতা-আচরণ পরিবর্তনের জন্য আরও কাজ দরকার", "শুধু নম্বর বাড়বে"], "answer_index": 2, "explanation": "পোস্টার সচেতনতা বাড়ায়, কিন্তু পূর্ণ দক্ষতা/দীর্ঘমেয়াদি পরিবর্তন আনতে আরও কার্যক্রম প্রয়োজন।", "tags": ["মূল্যায়ন"]}, {"id": 14, "type": "single", "question": "শিক্ষার্থীদের জলবায়ু পরিবর্তনের প্রভাব লিখিয়ে স্থানীয় মিটিংয়ে বক্তব্য দিতে বলা হলো। কোন মানদণ্ড সবচেয়ে ভালোভাবে পূরণ হচ্ছে?", "options": ["শুধু লিখিত জ্ঞান", "শুধু মৌখিক দক্ষতা", "জ্ঞান + দক্ষতা + নাগরিক দায়িত্ববোধের সমন্বিত মূল্যায়ন", "শুধু উপস্থিতি"], "answer_index": 2, "explanation": "লেখা→জ্ঞান, বক্তব্য→দক্ষতা, মিটিং→নাগরিক দায়িত্ববোধ—সবই মূল্যায়িত।", "tags": ["সমন্বিত মূল্যায়ন"]}, {"id": 15, "type": "single", "question": "শিক্ষক বললেন, “MCQ দিয়েই সব মূল্যায়ন হয়।” অধিকাংশ প্রশ্ন ছিল তথ্যভিত্তিক। এই দাবি সম্পর্কে সঠিক বক্তব্য কোনটি?", "options": ["সত্য, MCQ দিয়ে সব দক্ষতা মাপা যায়", "আংশিক সত্য; বিশ্লেষণ কিছুটা সম্ভব, কিন্তু আচরণ/প্রকল্প মূল্যায়ন অসম্ভব", "সম্পূর্ণ সত্য", "MCQ কেবল উপস্থিতি মাপে"], "answer_index": 1, "explanation": "MCQ জ্ঞান/কিছু উচ্চ চিন্তন মাপতে পারে, কিন্তু বাস্তব আচরণ/প্রকল্প মাপতে পারে না।", "tags": ["মূল্যায়ন সীমা"]}, {"id": 16, "type": "single", "question": "শিক্ষক বললেন, “তোমরা বাড়িতে বিদ্যুৎ সাশ্রয় করার আগে-পরে তুলনা করে রিপোর্ট দাও—এটা সামগ্রিক পরীক্ষার অংশ হবে।” পরিকল্পনাটি কেমন?", "options": ["অনুপযুক্ত", "যথাযথ; বাস্তব আচরণভিত্তিক সামগ্রিক মূল্যায়ন", "অকার্যকর", "অনৈতিক"], "answer_index": 1, "explanation": "বাস্তব জীবনের আচরণগত পরিবর্তনকে সামগ্রিক মূল্যায়নে যুক্ত করা খুব কার্যকর।", "tags": ["পারফরম্যান্স অ্যাসেসমেন্ট"]}, {"id": 17, "type": "single", "question": "এক শিক্ষক শুধু বড় রচনার পরীক্ষা নিলেন। আরেক শিক্ষক অংশগ্রহণ, গ্রুপওয়ার্ক, পোস্টার, ফিল্ড রিপোর্ট, ছোট পরীক্ষা মিলিয়ে নম্বর দিলেন। কে ভালো মূল্যায়ন করলেন?", "options": ["প্রথম শিক্ষক", "দ্বিতীয় শিক্ষক", "দুজনই সমান", "কেউ নন"], "answer_index": 1, "explanation": "বহুমাত্রিক প্রমাণ (Multiple tools) দিয়ে জ্ঞান-দক্ষতা-মনোভাব সব মাপা হয়, তাই দ্বিতীয় শিক্ষক ভালো।", "tags": ["মাল্টি-মেথড"]}, {"id": 18, "type": "single", "question": "পরীক্ষায় শুধু CO₂, CH₄, N₂O এর সূত্র লিখলেই পূর্ণ নম্বর। একজন বিশেষজ্ঞ বললেন, “এতে আচরণগত পরিবর্তন যাচাই হচ্ছে না।” এই মন্তব্য—", "options": ["ভুল", "আংশিক ভুল", "যথার্থ", "অপ্রাসঙ্গিক"], "answer_index": 2, "explanation": "জলবায়ু শিক্ষা শুধু সূত্র নয়—দায়িত্বশীল আচরণ, সামাজিক ভূমিকা ইত্যাদিও দরকার।", "tags": ["অ্যাসেসমেন্ট ক্রিটিক"]}, {"id": 19, "type": "single", "question": "শিক্ষক বললেন: “বাংলাদেশে কোনটি সবচেয়ে কার্যকর হবে—\n(i) শুধু উচ্চপ্রযুক্তি কার্বন ক্যাপচার\n(ii) বড় সামাজিক বনায়ন ও জ্বালানি সাশ্রয়\n(iii) কেবল আন্তর্জাতিক সম্মেলন।”\nএটি কোন স্তরের মূল্যায়ন?", "options": ["মনে রাখা", "বোঝা", "প্রয়োগ", "মূল্যায়ন (Evaluating)"], "answer_index": 3, "explanation": "পরিস্থিতি অনুসারে বিকল্প বিচার ও সিদ্ধান্ত নেওয়া = Evaluating।", "tags": ["হাই অর্ডার থিঙ্কিং"]}, {"id": 20, "type": "single", "question": "কোচিংয়ে কেবল প্রশ্নব্যাংক ড্রিল করে নম্বর বাড়ে; স্কুলে ফিল্ড ভিজিট, বিতর্ক, প্রকল্প, তথ্য বিশ্লেষণ হয়। অভিভাবক বললেন, “কোচিংই ভালো।” তুমি কীভাবে মূল্যায়ন করবে?", "options": ["পুরোপুরি সঠিক", "আংশিক; নম্বর বাড়লেও প্রকৃত জলবায়ু-সাক্ষরতা স্কুলের পদ্ধতিতে বেশি হয়", "ভুল; দুই জায়গা সমান", "কোচিং সবসময় খারাপ"], "answer_index": 1, "explanation": "স্বল্পমেয়াদে ড্রিল নম্বর বাড়াবে, কিন্তু দীর্ঘমেয়াদে প্রকৃত জ্ঞান-দক্ষতা-মনোভাব গড়ে স্কুলের অংশগ্রহণমূলক কাজই বেশি কার্যকর।", "tags": ["সমন্বিত দৃষ্টিভঙ্গি"]}];
+
+  // --- State --- //
+  let order = [...RAW_DATA.map((_,i)=>i)];
+  let current = 0;
+  const state = { answers: {}, correct: 0, wrong: 0, submitted: false, startedAt: null, elapsed: 0 };
+
+  // Utilities
+  const $ = (q, p=document) => p.querySelector(q);
+  const $$ = (q, p=document) => [...p.querySelectorAll(q)];
+  const save = () => localStorage.setItem("apum_v2_state", JSON.stringify({ order, current, state }));
+  const load = () => { try { const d = JSON.parse(localStorage.getItem("apum_v2_state")); if(d){order=d.order;current=d.current;Object.assign(state,d.state);} } catch(e){} };
+  const fmt = (s) => s.toString().padStart(2,'0');
+
+  // Timer
+  let timerId = null;
+  const renderTimer = ()=> $("#timer").textContent = `${fmt(Math.floor(state.elapsed/60))}:${fmt(state.elapsed%60)}`;
+
+  // Shuffle
+  const shuffle = (arr)=> arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+
+  // Rendering
+  const renderIndexNav = () => {
+    const wrap = $("#indexNav"); wrap.innerHTML = "";
+    order.forEach((idx, i) => {
+      const btn = document.createElement("button");
+      btn.textContent = (i+1);
+      btn.className = "pill";
+      btn.style.cursor = "pointer";
+      if (state.answers[idx] !== undefined) btn.style.borderColor = "var(--accent)";
+      if (i === current) btn.style.background = "rgba(110,168,254,.25)";
+      btn.addEventListener("click", () => { current = i; render(); });
+      wrap.appendChild(btn);
+    });
+  };
+
+  const renderTags = () => { 
+    const tags = new Set();
+    RAW_DATA.forEach(q => (q.tags||[]).forEach(t=>tags.add(t)));
+    const wrap = $("#tagsWrap"); wrap.innerHTML = "";
+    tags.forEach(t => {
+      const b = document.createElement("button");
+      b.className = "pill";
+      b.textContent = t;
+      b.addEventListener("click", ()=> filterByTag(t));
+      wrap.appendChild(b);
+    });
+  };
+
+  const filterByTag = (tag) => {
+    order = RAW_DATA.map((q,i)=>[i,q]).filter(([i,q])=> (q.tags||[]).includes(tag)).map(([i])=>i);
+    if (order.length === 0) order = RAW_DATA.map((_,i)=>i);
+    current = 0;
+    render();
+  };
+
+  const render = () => {
+    // Status
+    $("#total").textContent = RAW_DATA.length;
+    const answeredCount = Object.keys(state.answers).length;
+    $("#answered").textContent = answeredCount;
+    let c=0, w=0;
+    RAW_DATA.forEach((q,i)=>{
+      const a = state.answers[i];
+      if (a===undefined) return;
+      if (a===q.answer_index) c++; else w++;
+    });
+    state.correct=c; state.wrong=w;
+    const pct = RAW_DATA.length ? Math.round((state.correct / RAW_DATA.length) * 100) : 0;
+    $("#score").textContent = pct + "%";
+    $("#progress").style.width = Math.round((answeredCount / RAW_DATA.length) * 100) + "%";
+    renderIndexNav();
+
+    // Main question
+    const root = $("#quiz"); root.innerHTML = "";
+    const idx = order[current] ?? 0;
+    const q = RAW_DATA[idx];
+
+    const card = document.createElement("div");
+    card.className = "question-card";
+    card.setAttribute("data-qid", q.id);
+
+    const h = document.createElement("div");
+    h.innerHTML = `<span class="qid">MCQ ${q.id}</span><div class="qtext">${q.question}</div>`;
+    card.appendChild(h);
+
+    const ops = document.createElement("div");
+    ops.className = "options";
+    q.options.forEach((op, i) => {
+      const row = document.createElement("label");
+      row.className = "opt";
+      const inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = "q" + q.id;
+      inp.value = i;
+      if (state.answers[idx] === i) inp.checked = true;
+      inp.addEventListener("change", () => onAnswer(idx, i, row));
+      const span = document.createElement("span");
+      span.textContent = op;
+      row.appendChild(inp); row.appendChild(span);
+      if (state.submitted) {
+        if (i === q.answer_index) row.classList.add("correct");
+        else if (state.answers[idx] === i) row.classList.add("wrong");
+      }
+      ops.appendChild(row);
+    });
+    card.appendChild(ops);
+
+    const fb = document.createElement("div");
+    fb.className = "feedback muted";
+    fb.id = "fb";
+    card.appendChild(fb);
+
+    root.appendChild(card);
+
+    // Feedback text if answered
+    updateFeedback(idx);
+    save();
+  };
+
+  const updateFeedback = (idx) => {
+    const q = RAW_DATA[idx];
+    const fb = $("#fb");
+    const ans = state.answers[idx];
+    if (ans === undefined) { fb.textContent = "উত্তর নির্বাচন করুন।"; fb.className = "feedback muted"; return; }
+    const ok = ans === q.answer_index;
+    fb.className = "feedback " + (ok ? "good" : "bad");
+    fb.textContent = (ok ? "✔️ সঠিক!" : "❌ ভুল!") + " ব্যাখ্যা: " + q.explanation;
+  };
+
+  const onAnswer = (idx, choice, row) => {
+    state.answers[idx] = choice;
+    // live right/wrong highlight (pre-submit)
+    const ops = $$(".opt", $("#quiz"));
+    ops.forEach(o => o.classList.remove("correct","wrong"));
+    const q = RAW_DATA[idx];
+    if (choice === q.answer_index) row.classList.add("correct"); else row.classList.add("wrong");
+    updateFeedback(idx);
+    save();
+  };
+
+  const submitAll = () => {
+    state.submitted = true;
+    render();
+    alert(`স্কোর: ${Math.round((state.correct/RAW_DATA.length)*100)}%\nসঠিক: ${state.correct} / ${RAW_DATA.length}`);
+  };
+
+  // Controls
+  $("#nextBtn").addEventListener("click", ()=> { if (current < order.length-1) current++; render(); });
+  $("#prevBtn").addEventListener("click", ()=> { if (current > 0) current--; render(); });
+  $("#submitBtn").addEventListener("click", submitAll);
+
+  // Keyboard
+  window.addEventListener("keydown", (e)=> {
+    if (e.key === "ArrowRight") { $("#nextBtn").click(); }
+    else if (e.key === "ArrowLeft") { $("#prevBtn").click(); }
+    else if (e.key === "Enter") { $("#submitBtn").click(); }
+    else if (/[1-9]/.test(e.key)) {
+      const n = parseInt(e.key, 10) - 1;
+      const idx = order[current] ?? 0;
+      const q = RAW_DATA[idx];
+      if (q && q.options[n] !== undefined) {
+        const inp = $$(".options input")[n];
+        if (inp) { inp.checked = true; inp.dispatchEvent(new Event('change')); }
+      }
+    }
+  });
+
+  // Timer controls
+  $("#startTimer").addEventListener("click", ()=> {
+    if (timerId) return;
+    if (!state.startedAt) state.startedAt = Date.now();
+    timerId = setInterval(()=>{ state.elapsed++; renderTimer(); save(); }, 1000);
+  });
+  $("#pauseTimer").addEventListener("click", ()=> { if (timerId) { clearInterval(timerId); timerId=null; save(); } });
+  $("#resetTimer").addEventListener("click", ()=> { state.elapsed=0; state.startedAt=null; renderTimer(); save(); });
+  renderTimer();
+
+  // Theme
+  const applyTheme = (t)=> document.body.setAttribute("data-theme", t);
+  $("#toggleTheme").addEventListener("click", ()=> {
+    const t = document.body.getAttribute("data-theme")==="dark" ? "light":"dark";
+    applyTheme(t); localStorage.setItem("apum_theme", t);
+  });
+  const t0 = localStorage.getItem("apum_theme"); if (t0) applyTheme(t0);
+
+  // Shuffle
+  $("#shuffleBtn").addEventListener("click", ()=> {
+    order = shuffle(RAW_DATA.map((_,i)=>i));
+    current = 0; render(); save();
+  });
+
+  // Reset
+  $("#resetBtn").addEventListener("click", ()=> {
+    if (!confirm("সব উত্তর/ঘড়ি রিসেট হবে—নিশ্চিত?")) return;
+    localStorage.removeItem("apum_v2_state");
+    state.answers={}; state.correct=0; state.wrong=0; state.submitted=false; state.startedAt=null; state.elapsed=0;
+    order = RAW_DATA.map((_,i)=>i); current = 0; render(); renderTimer();
+  });
+
+  // Review incorrect
+  $("#reviewBtn").addEventListener("click", ()=> {
+    const wrongIdxs = RAW_DATA.map((q,i)=>i).filter(i => state.answers[i] !== undefined && state.answers[i] !== RAW_DATA[i].answer_index);
+    if (wrongIdxs.length === 0) { alert("ভুল উত্তর নেই বা এখনো সাবমিট/উত্তর দেওয়া হয়নি।"); return; }
+    order = wrongIdxs; current = 0; render(); save();
+  });
+
+  // Export
+  $("#exportBtn").addEventListener("click", ()=> {
+    const payload = {
+      meta: { title: document.title, time: new Date().toISOString() },
+      score: state.correct, total: RAW_DATA.length, percent: Math.round((state.correct/RAW_DATA.length)*100),
+      answers: state.answers
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "quiz_results.json"; a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Font scale
+  $("#fontScale").addEventListener("change", (e)=> {
+    document.documentElement.style.fontSize = (e.target.value*100) + "%";
+    localStorage.setItem("apum_font", e.target.value);
+  });
+  const f0 = localStorage.getItem("apum_font"); if (f0) { $("#fontScale").value = f0; document.documentElement.style.fontSize = (f0*100) + "%"; }
+
+  // Print
+  $("#printBtn").addEventListener("click", ()=> window.print());
+
+  // Init
+  load();
+  if (!order || !order.length) order = RAW_DATA.map((_,i)=>i);
+  render();
+  renderTags();
+</script>
+</body>
+</html>

@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ultra Pro Max Quiz — Blueprint UI (Animated)</title>
+  <style>
+    :root{
+      --bg:#070B12;
+      --bg2:#0A1220;
+      --panel:#0E1A2F;
+      --panel2:#0B1628;
+      --ink:#D9E6FF;
+      --muted:#93A4C7;
+      --cyan:#53E3FF;
+      --cyan2:#00B7FF;
+      --blue:#5E8BFF;
+      --violet:#A67CFF;
+      --green:#55F2A6;
+      --amber:#F7C55A;
+      --red:#FF6B6B;
+      --grid:rgba(83,227,255,0.12);
+      --grid2:rgba(83,227,255,0.06);
+      --glass:rgba(14,26,47,0.72);
+      --glass2:rgba(11,22,40,0.7);
+      --radius:18px;
+      --radius-lg:24px;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+      --shadow-soft:0 6px 18px rgba(0,0,0,.35);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:var(--sans); color:var(--ink);
+      background:
+        radial-gradient(1200px 800px at 10% -10%, #12325f 0%, transparent 60%),
+        radial-gradient(900px 650px at 110% 10%, #1d2b74 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      min-height:100vh; overflow-x:hidden;
+    }
+
+    /* Blueprint grid */
+    .grid-bg{
+      position:fixed; inset:0; pointer-events:none; z-index:-1;
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid2) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid2) 1px, transparent 1px);
+      background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+      mask-image: radial-gradient(ellipse 120% 120% at 50% 0%, black 0%, transparent 70%);
+      animation: drift 22s linear infinite;
+      opacity:.9;
+    }
+    @keyframes drift{
+      0%{transform:translateY(0)}
+      50%{transform:translateY(12px)}
+      100%{transform:translateY(0)}
+    }
+
+    /* Top HUD */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background:linear-gradient(180deg, rgba(7,11,18,.9) 0%, rgba(7,11,18,.6) 100%);
+      border-bottom:1px solid rgba(83,227,255,.15);
+    }
+    .hud{
+      max-width:1200px; margin:0 auto; padding:12px 16px;
+      display:grid; grid-template-columns: 1.2fr 1fr 1fr; gap:12px; align-items:center;
+    }
+    .brand{
+      display:flex; gap:12px; align-items:center;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background:
+        conic-gradient(from 90deg, var(--cyan), var(--blue), var(--violet), var(--cyan));
+      box-shadow:0 0 18px rgba(83,227,255,.55), inset 0 0 0 2px rgba(255,255,255,.06);
+      position:relative; overflow:hidden;
+    }
+    .logo::after{
+      content:""; position:absolute; inset:2px; border-radius:10px;
+      background:radial-gradient(circle at 30% 20%, rgba(255,255,255,.35), transparent 55%),
+                 linear-gradient(145deg, #0c1020, #0a1020);
+    }
+    .title{
+      font-weight:700; letter-spacing:.4px; font-size:18px; line-height:1.1;
+    }
+    .subtitle{
+      font-size:12px; color:var(--muted); margin-top:2px; font-family:var(--mono);
+    }
+    .pill-row{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+    .pill{
+      display:flex; align-items:center; gap:8px;
+      padding:8px 10px; border-radius:999px;
+      background:rgba(14,26,47,.7); border:1px solid rgba(83,227,255,.18);
+      box-shadow:var(--shadow-soft);
+      font-size:12px; color:var(--muted);
+      white-space:nowrap;
+    }
+    .pill b{color:var(--ink); font-weight:700}
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background:var(--green); box-shadow:0 0 10px rgba(85,242,166,.9);
+      animation:pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse{0%,100%{transform:scale(1); opacity:.8}50%{transform:scale(1.45); opacity:1}}
+    .hud-actions{
+      display:flex; gap:8px; justify-content:center;
+    }
+    .btn{
+      cursor:pointer; border:none; color:var(--ink);
+      padding:10px 12px; border-radius:12px;
+      background:linear-gradient(180deg, #0f2140, #0b1830);
+      border:1px solid rgba(83,227,255,.16);
+      box-shadow:var(--shadow-soft);
+      font-weight:600; font-size:13px;
+      transition:.2s transform, .2s opacity, .2s box-shadow;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 12px 25px rgba(0,0,0,.5)}
+    .btn:active{transform:translateY(0)}
+    .btn.ghost{
+      background:transparent; border:1px dashed rgba(83,227,255,.25); color:var(--muted);
+    }
+    .btn.primary{
+      background:linear-gradient(180deg, #103a66, #0a2440);
+      border-color:rgba(83,227,255,.4);
+      box-shadow:0 0 0 1px rgba(83,227,255,.2), 0 0 18px rgba(83,227,255,.25);
+    }
+
+    main{
+      max-width:1200px; margin:0 auto; padding:14px 16px 28px;
+      display:grid; grid-template-columns: 300px 1fr 320px; gap:14px;
+    }
+    @media (max-width:1100px){ main{grid-template-columns:1fr; } }
+
+    /* Panels */
+    .panel{
+      background:var(--glass);
+      border:1px solid rgba(83,227,255,.18);
+      border-radius:var(--radius-lg);
+      box-shadow:var(--shadow);
+      position:relative; overflow:hidden;
+    }
+    .panel::before{
+      content:""; position:absolute; inset:-40% -30% auto auto; width:240px; height:240px;
+      background:radial-gradient(circle, rgba(83,227,255,.16), transparent 60%);
+      filter:blur(20px);
+    }
+    .panel-header{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 14px; border-bottom:1px solid rgba(83,227,255,.12);
+      background:linear-gradient(180deg, rgba(11,22,40,.85), rgba(11,22,40,.35));
+    }
+    .panel-header h3{
+      margin:0; font-size:14px; letter-spacing:.4px; text-transform:uppercase; color:#cfe2ff;
+      font-family:var(--mono);
+    }
+    .panel-body{padding:12px 14px}
+
+    /* Left nav / blueprint minimap */
+    .minimap{
+      height:170px; border-radius:14px; background:rgba(7,11,18,.8);
+      border:1px solid rgba(83,227,255,.14); position:relative; overflow:hidden;
+    }
+    .minimap canvas{width:100%; height:100%; display:block;}
+    .navlist{display:grid; gap:8px; margin-top:10px;}
+    .navitem{
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+      padding:10px; border-radius:12px; background:rgba(7,11,18,.7);
+      border:1px solid rgba(83,227,255,.14);
+      font-size:13px; color:var(--muted); cursor:pointer;
+      transition:.2s;
+    }
+    .navitem.active{color:var(--ink); border-color:rgba(83,227,255,.45); box-shadow:0 0 0 1px rgba(83,227,255,.2)}
+    .navitem:hover{transform:translateY(-1px)}
+
+    .toggle-row{display:flex; gap:8px; flex-wrap:wrap;}
+    .toggle{
+      display:flex; gap:8px; align-items:center; padding:8px 10px; border-radius:12px;
+      background:rgba(7,11,18,.7); border:1px solid rgba(83,227,255,.14);
+      font-size:12px; color:var(--muted);
+    }
+    .toggle input{accent-color:var(--cyan2); transform:scale(1.05)}
+
+    /* Center quiz */
+    .q-wrap{display:grid; gap:12px;}
+    .progress{
+      height:10px; width:100%; background:rgba(7,11,18,.8);
+      border:1px solid rgba(83,227,255,.14); border-radius:999px; overflow:hidden;
+    }
+    .progress > div{
+      height:100%; width:0%;
+      background:linear-gradient(90deg, var(--cyan), var(--blue));
+      box-shadow:0 0 12px rgba(83,227,255,.7);
+      transition:width .35s ease;
+    }
+
+    .q-card{
+      background:var(--glass2);
+      border:1px solid rgba(83,227,255,.18);
+      border-radius:18px; padding:14px;
+      position:relative; overflow:hidden;
+      animation: pop .35s ease;
+    }
+    @keyframes pop{from{transform:scale(.98); opacity:0}to{transform:scale(1); opacity:1}}
+    .q-meta{display:flex; gap:8px; flex-wrap:wrap; align-items:center; color:var(--muted); font-size:12px; font-family:var(--mono)}
+    .q-text{margin:10px 0 0; font-size:17px; line-height:1.5; font-weight:600}
+    .options{display:grid; gap:8px; margin-top:10px}
+    .opt{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 12px; border-radius:12px;
+      background:rgba(7,11,18,.85); border:1px solid rgba(83,227,255,.12);
+      cursor:pointer; transition:.15s;
+      font-size:15px; line-height:1.45;
+    }
+    .opt:hover{transform:translateY(-1px); border-color:rgba(83,227,255,.35)}
+    .opt .badge{
+      font-family:var(--mono); font-size:12px; min-width:22px; height:22px; display:grid; place-items:center;
+      border-radius:7px; background:#0f223f; border:1px solid rgba(83,227,255,.2); color:#bfe9ff; font-weight:700;
+    }
+    .opt.selected{border-color:rgba(166,124,255,.65); box-shadow:0 0 0 1px rgba(166,124,255,.25)}
+    .opt.correct{border-color:rgba(85,242,166,.8); box-shadow:0 0 0 1px rgba(85,242,166,.25)}
+    .opt.wrong{border-color:rgba(255,107,107,.8); box-shadow:0 0 0 1px rgba(255,107,107,.25)}
+
+    .explain{
+      margin-top:10px; padding:10px 12px; border-radius:12px;
+      background:rgba(11,22,40,.8); border:1px dashed rgba(83,227,255,.25);
+      color:#cfe2ff; font-size:14px; line-height:1.5; display:none;
+    }
+    .explain.show{display:block; animation:fade .25s ease}
+    @keyframes fade{from{opacity:0; transform:translateY(-4px)}to{opacity:1; transform:translateY(0)}}
+
+    .controls{
+      display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px;
+    }
+    .chip{
+      padding:7px 9px; border-radius:999px; font-size:12px; font-family:var(--mono);
+      background:rgba(7,11,18,.8); border:1px solid rgba(83,227,255,.14); color:var(--muted);
+    }
+    .chip b{color:var(--ink)}
+    .timer{
+      font-variant-numeric: tabular-nums; color:#eaf4ff; font-weight:700;
+      text-shadow:0 0 10px rgba(83,227,255,.6);
+    }
+
+    /* Right stats */
+    .stat{
+      display:grid; grid-template-columns:1fr auto; gap:6px; align-items:center; margin:8px 0;
+      font-size:13px; color:var(--muted);
+    }
+    .bar{
+      height:8px; border-radius:999px; background:rgba(7,11,18,.85); border:1px solid rgba(83,227,255,.12); overflow:hidden;
+    }
+    .bar > i{display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--violet), var(--cyan)); transition:.35s}
+    .badge2{
+      font-family:var(--mono); font-size:12px; padding:4px 6px; border-radius:8px;
+      background:rgba(7,11,18,.85); border:1px solid rgba(83,227,255,.14); color:#dff2ff;
+    }
+
+    .qtable{display:grid; grid-template-columns:repeat(auto-fill, minmax(38px,1fr)); gap:6px;}
+    .qbtn{
+      height:38px; border-radius:10px; display:grid; place-items:center; font-size:12px; font-family:var(--mono);
+      background:rgba(7,11,18,.9); border:1px solid rgba(83,227,255,.12); color:var(--muted); cursor:pointer;
+      transition:.15s;
+      position:relative;
+    }
+    .qbtn:hover{transform:translateY(-1px)}
+    .qbtn.answered{color:#cfe2ff; border-color:rgba(83,227,255,.35)}
+    .qbtn.correct{border-color:rgba(85,242,166,.8); color:#dfffee}
+    .qbtn.wrong{border-color:rgba(255,107,107,.8); color:#ffe1e1}
+    .qbtn.flag::after{
+      content:""; position:absolute; top:-3px; right:-3px; width:10px; height:10px; background:var(--amber); border-radius:50%;
+      box-shadow:0 0 8px rgba(247,197,90,.9);
+    }
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed; inset:0; background:rgba(3,6,10,.6); display:none; place-items:center; z-index:80;
+      backdrop-filter: blur(6px);
+    }
+    .modal{width:min(720px, 92vw); background:var(--panel); border:1px solid rgba(83,227,255,.2); border-radius:18px; box-shadow:var(--shadow); overflow:hidden;}
+    .modal .panel-body{max-height:70vh; overflow:auto}
+    .modal-backdrop.show{display:grid; animation:fade .2s ease}
+
+    /* Confetti canvas */
+    #fx{position:fixed; inset:0; pointer-events:none; z-index:90}
+
+    /* Accessibility */
+    .sr{position:absolute; left:-9999px}
+
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <canvas id="fx"></canvas>
+
+  <header>
+    <div class="hud">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="title">Ultra Pro Max Quiz <span style="color:var(--cyan)">Blueprint UI</span></div>
+          <div class="subtitle">Dw™¢` I cÖvYxi †Kvlxq msMVb — 20 Applicational + Evaluating MCQs</div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button class="btn ghost" id="openSettings">Settings</button>
+        <button class="btn ghost" id="openHelp">Shortcuts</button>
+        <button class="btn primary" id="restartBtn">Restart</button>
+      </div>
+
+      <div class="pill-row">
+        <div class="pill"><span class="dot"></span> Mode: <b id="modePill">Exam</b></div>
+        <div class="pill">Set: <b id="setPill">20</b> Q</div>
+        <div class="pill">Net Score: <b id="netPill">0</b></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left column -->
+    <aside class="panel">
+      <div class="panel-header"><h3>Blueprint Minimap</h3></div>
+      <div class="panel-body">
+        <div class="minimap">
+          <canvas id="minimap"></canvas>
+        </div>
+
+        <div class="navlist">
+          <div class="navitem active" data-mode="exam">Exam Mode <span class="badge2">Timer+Negative</span></div>
+          <div class="navitem" data-mode="practice">Practice Mode <span class="badge2">Instant Explain</span></div>
+          <div class="navitem" data-mode="review">Review Mode <span class="badge2">Jump & Analyze</span></div>
+        </div>
+
+        <hr style="border-color:rgba(83,227,255,.12); margin:12px 0">
+
+        <div class="toggle-row">
+          <label class="toggle"><input type="checkbox" id="autoNext" checked> Auto Next</label>
+          <label class="toggle"><input type="checkbox" id="showExplain"> Show Explain Auto</label>
+          <label class="toggle"><input type="checkbox" id="negMark" checked> Negative −0.25</label>
+          <label class="toggle"><input type="checkbox" id="perQTimer" checked> Per‑Q Timer</label>
+          <label class="toggle"><input type="checkbox" id="soundFx" checked> Sound FX</label>
+        </div>
+
+        <div style="margin-top:12px; display:grid; gap:8px;">
+          <button class="btn" id="random10">Random Set 10</button>
+          <button class="btn" id="random15">Random Set 15</button>
+          <button class="btn" id="random20">Random Set 20</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center column -->
+    <section class="panel">
+      <div class="panel-header">
+        <h3>Question Arena</h3>
+        <div class="chip">Q <b id="qIndex">1</b>/<span id="qTotal">20</span></div>
+      </div>
+      <div class="panel-body">
+        <div class="q-wrap">
+          <div class="progress"><div id="progressBar"></div></div>
+
+          <div class="q-card" id="qCard">
+            <div class="q-meta">
+              <span class="chip">Difficulty: <b id="diffTag">Hard</b></span>
+              <span class="chip">Skill: <b id="skillTag">Evaluating</b></span>
+              <span class="chip">Time: <b class="timer" id="timerTag">00:00</b></span>
+              <button class="btn ghost" id="flagBtn" style="margin-left:auto">Flag</button>
+            </div>
+
+            <div class="q-text" id="qText">…</div>
+
+            <div class="options" id="options"></div>
+
+            <div class="explain" id="explain"></div>
+
+            <div class="controls">
+              <button class="btn ghost" id="prevBtn">← Prev</button>
+              <button class="btn" id="checkBtn">Check Answer</button>
+              <button class="btn primary" id="nextBtn">Next →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right column -->
+    <aside class="panel">
+      <div class="panel-header"><h3>Live Statistics</h3></div>
+      <div class="panel-body">
+        <div class="stat">
+          <div>Attempted</div><div class="badge2" id="attemptedStat">0</div>
+          <div class="bar" style="grid-column:1/-1"><i id="attemptedBar"></i></div>
+        </div>
+        <div class="stat">
+          <div>Correct</div><div class="badge2" id="correctStat">0</div>
+          <div class="bar" style="grid-column:1/-1"><i id="correctBar"></i></div>
+        </div>
+        <div class="stat">
+          <div>Wrong</div><div class="badge2" id="wrongStat">0</div>
+          <div class="bar" style="grid-column:1/-1"><i id="wrongBar"></i></div>
+        </div>
+        <div class="stat">
+          <div>Accuracy</div><div class="badge2" id="accStat">0%</div>
+          <div class="bar" style="grid-column:1/-1"><i id="accBar"></i></div>
+        </div>
+
+        <hr style="border-color:rgba(83,227,255,.12); margin:12px 0">
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <span class="chip">Time Total: <b id="timeTotal">00:00</b></span>
+          <span class="chip">Net: <b id="netScore">0</b></span>
+        </div>
+
+        <div class="qtable" id="qTable"></div>
+
+        <div style="margin-top:12px; display:grid; gap:8px;">
+          <button class="btn" id="reviewFlagged">Review Flagged Only</button>
+          <button class="btn ghost" id="finishBtn">Finish & Report</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Settings modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="panel-header"><h3>Settings</h3><button class="btn ghost" data-close>Close</button></div>
+      <div class="panel-body">
+        <p style="color:var(--muted)">এই Blueprint UI তে আপনি যেকোনো সময় মোড/র‍্যান্ডম সেট/নেগেটিভ মার্কিং/অটো‑নেক্সট পরিবর্তন করতে পারবেন।</p>
+        <div class="toggle-row">
+          <label class="toggle"><input type="radio" name="mode" value="exam" checked> Exam</label>
+          <label class="toggle"><input type="radio" name="mode" value="practice"> Practice</label>
+          <label class="toggle"><input type="radio" name="mode" value="review"> Review</label>
+        </div>
+        <hr style="border-color:rgba(83,227,255,.12); margin:12px 0">
+        <div class="toggle-row">
+          <label class="toggle"><input type="checkbox" id="s_autoNext" checked> Auto Next</label>
+          <label class="toggle"><input type="checkbox" id="s_showExplain"> Show Explain Auto</label>
+          <label class="toggle"><input type="checkbox" id="s_negMark" checked> Negative −0.25</label>
+          <label class="toggle"><input type="checkbox" id="s_perQTimer" checked> Per‑Q Timer</label>
+          <label class="toggle"><input type="checkbox" id="s_soundFx" checked> Sound FX</label>
+        </div>
+        <hr style="border-color:rgba(83,227,255,.12); margin:12px 0">
+        <p style="margin:0 0 6px; font-family:var(--mono); color:#cfe2ff;">Random Generator</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" id="s_random10">Random 10</button>
+          <button class="btn" id="s_random15">Random 15</button>
+          <button class="btn" id="s_random20">Random 20</button>
+          <button class="btn ghost" id="s_restoreAll">Restore Full 20</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help modal -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal">
+      <div class="panel-header"><h3>Keyboard Shortcuts</h3><button class="btn ghost" data-close>Close</button></div>
+      <div class="panel-body">
+        <ul style="line-height:1.7; color:#cfe2ff">
+          <li><b>1 / 2 / 3 / 4</b> — উত্তর নির্বাচন</li>
+          <li><b>→</b> Next, <b>←</b> Prev</li>
+          <li><b>Space</b> — Check Answer</li>
+          <li><b>F</b> — Flag / Unflag</li>
+          <li><b>R</b> — Random Set (current size)</li>
+          <li><b>Enter</b> — Finish & Report (end screen)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+<script>
+const FULL_BANK = [
+  {q:"একটি পেঁয়াজের এপিডার্মিস স্লাইডে নিউক্লিয়াস দেখা গেল কিন্তু ক্লোরোপ্লাস্ট নেই। এই পর্যবেক্ষণ থেকে সবচেয়ে যুক্তিসঙ্গত মূল্যায়ন কোনটি?",
+   options:["এটি প্রাণী কোষ, কারণ ক্লোরোপ্লাস্ট নেই","এটি উদ্ভিদ কোষ, কিন্তু এটি খাদ্য তৈরির জন্য বিশেষায়িত নয়","এটি প্রোক্যারিওটিক কোষ, কারণ নিউক্লিয়াস আছে","এটি মৃত কোষ, কারণ ক্লোরোপ্লাস্ট দেখা যায় না"],
+   a:1,diff:"Hard",skill:"Evaluating",ex:"পেঁয়াজের এপিডার্মিস উদ্ভিদের টিস্যু হলেও এতে সাধারণত ক্লোরোপ্লাস্ট থাকে না। নিউক্লিয়াস থাকা এবং কোষপ্রাচীর/ভ্যাকিউল থাকার কারণে এটি উদ্ভিদ কোষ; তবে ফটোসিন্থেসিস‑বিশেষায়িত নয়।"},
+  {q:"একটি কোষে কোষপ্রাচীর ক্ষতিগ্রস্ত হলে সবচেয়ে আগে কোন কার্যগত সমস্যা দেখা দেওয়ার সম্ভাবনা বেশি?",
+   options:["জিনগত বৈশিষ্ট্য হঠাৎ পরিবর্তন","কোষের আকৃতি ও যান্ত্রিক সুরক্ষা দুর্বল হয়ে কোষ ফেটে যাওয়া","শক্তি উৎপাদন সম্পূর্ণ বন্ধ","প্রোটিন সংশ্লেষণ বৃদ্ধি"],
+   a:1,diff:"Hard",skill:"Applicational",ex:"কোষপ্রাচীর কোষকে দৃঢ়তা, আকৃতি ও বাহ্যিক আঘাত থেকে সুরক্ষা দেয়। ক্ষতি হলে অমোসমীয় চাপ সহ্য করতে না পেরে কোষ ফেটে যেতে পারে।"},
+  {q:"উদ্ভিদকোষে বড় ভ্যাকিউল অনুপস্থিত থাকলে সবচেয়ে সম্ভাব্য ফল কী?",
+   options:["কোষ বিভাজন সম্পূর্ণ থেমে যাবে","কোষের আকৃতি‑স্থিতি ও টারগার চাপ কমে গাছ ঝিমিয়ে পড়তে পারে","ক্লোরোফিল তৈরি হবে না","নিউক্লিয়াস বিলুপ্ত হবে"],
+   a:1,diff:"Hard",skill:"Applicational",ex:"বড় ভ্যাকিউল টারগার চাপ বজায় রেখে কোষ ও গাছকে সোজা রাখে। অনুপস্থিত হলে টারগার কমে উইল্টিং হতে পারে।"},
+  {q:"কোন পরিস্থিতিতে একটি কোষকে প্রোক্যারিওটিক বলা সবচেয়ে শক্তিশালী মূল্যায়ন?",
+   options:["এতে রাইবোজোম আছে","এতে নিউক্লিয়ার মেমব্রেন নেই কিন্তু DNA আছে","এতে মাইটোকন্ড্রিয়া আছে","এতে বড় ভ্যাকিউল আছে"],
+   a:1,diff:"Hard",skill:"Evaluating",ex:"প্রোক্যারিওটিক কোষে সত্য নিউক্লিয়াস নেই, নিউক্লিয়ার মেমব্রেন অনুপস্থিত, কিন্তু জেনেটিক উপাদান থাকে।"},
+  {q:"একটি কোষে প্রচুর মাইটোকন্ড্রিয়া দেখা গেলে কোষটি কোন কাজের সাথে বেশি সম্পর্কিত বলে মনে করবেন?",
+   options:["জেনেটিক নিয়ন্ত্রণ","শক্তি‑চাহিদাসম্পন্ন সক্রিয় পরিবহন/চলাচল","রঞ্জক সংরক্ষণ","কোষপ্রাচীর গঠন"],
+   a:1,diff:"Hard",skill:"Evaluating",ex:"মাইটোকন্ড্রিয়া ATP উৎপাদন করে; বেশি মাইটোকন্ড্রিয়া মানে উচ্চ শক্তি প্রয়োজনীয় কাজ।"},
+  {q:"রান্নাঘরের লবণ পানিতে উদ্ভিদকোষ রাখলে কোষ সঙ্কুচিত হলো। এই ঘটনার সবচেয়ে ভালো ব্যাখ্যা কোনটি?",
+   options:["এন্ডোসাইটোসিস ঘটেছে","এক্সোসাইটোসিস ঘটেছে","হাইপারটোনিক দ্রবণে পানি বেরিয়ে প্লাজমোলাইসিস হয়েছে","হাইপোটোনিক দ্রবণে পানি ঢুকে গেছে"],
+   a:2,diff:"Hard",skill:"Applicational",ex:"লবণ পানি হাইপারটোনিক; কোষ থেকে পানি বেরিয়ে মেমব্রেন সঙ্কুচিত হয়ে প্লাজমোলাইসিস হয়।"},
+  {q:"ক্লোরোপ্লাস্টহীন কিন্তু রঞ্জকযুক্ত প্লাস্টিড উদ্ভিদে কোন প্রয়োগগত সুবিধা দেয়?",
+   options:["শ্বাসক্রিয়া বৃদ্ধি","পরাগায়ন/বীজ বিস্তারে প্রাণী আকর্ষণ","কোষ বিভাজন নিয়ন্ত্রণ","জল শোষণ বৃদ্ধি"],
+   a:1,diff:"Hard",skill:"Applicational",ex:"ক্রোমোপ্লাস্ট ফুল/ফলকে রঙিন করে পরাগায়ন ও বীজ বিস্তারে সহায়তা করে।"},
+  {q:"একটি প্রাণীকোষে স্থায়ীভাবে কোষপ্রাচীর তৈরি হলে সবচেয়ে সম্ভাব্য প্রভাব কী?",
+   options:["কোষের নমনীয়তা কমে গিয়ে নানা টিস্যু‑কার্য ব্যাহত হবে","শক্তি উৎপাদন বাড়বে","DNA অনুপস্থিত হবে","এটি প্রোক্যারিওটিক হয়ে যাবে"],
+   a:0,diff:"Hard",skill:"Evaluating",ex:"প্রাণীকোষের নমনীয়তা/আকৃতি বদলানো টিস্যু‑কার্যে দরকার; কোষপ্রাচীর থাকলে নমনীয়তা কমে।"},
+  {q:"একটি পাতা সবুজ না হয়ে সাদা (অ্যালবিনো) হলো। সবচেয়ে যুক্তিসঙ্গত মূল্যায়ন কী?",
+   options:["ক্লোরোপ্লাস্ট বা ক্লোরোফিল তৈরি হয়নি, তাই ফটোসিন্থেসিস ব্যাহত","ভ্যাকিউল বড় হয়ে গেছে","নিউক্লিয়াস নেই","কোষপ্রাচীর পাতলা হয়েছে"],
+   a:0,diff:"Hard",skill:"Evaluating",ex:"সবুজ রং ক্লোরোফিলের কারণে; অ্যালবিনো মানে ক্লোরোফিল/ক্লোরোপ্লাস্টের অভাব, ফলে ফটোসিন্থেসিস হয় না।"},
+  {q:"কোন পর্যবেক্ষণটি উদ্ভিদকোষ ও প্রাণীকোষ আলাদা করার জন্য সবচেয়ে নির্ভরযোগ্য?",
+   options:["রাইবোজোম আছে কি না","কোষপ্রাচীর ও বড় ভ্যাকিউল আছে কি না","সাইটোপ্লাজম আছে কি না","DNA আছে কি না"],
+   a:1,diff:"Hard",skill:"Evaluating",ex:"রাইবোজোম, সাইটোপ্লাজম, DNA উভয় কোষেই থাকে; কোষপ্রাচীর ও বড় ভ্যাকিউল সাধারণত উদ্ভিদকোষে বিশেষ বৈশিষ্ট্য।"},
+  {q:"নিউক্লিয়াস অপসারণ করলে কোষে প্রথম কোন পরিবর্তনটি সবচেয়ে সম্ভাব্য?",
+   options:["ATP উৎপাদন দ্বিগুণ","প্রোটিন সংশ্লেষণ ও নিয়ন্ত্রণ ব্যাহত","কোষপ্রাচীর তৈরি শুরু","ভ্যাকিউল তৈরি বন্ধ হলেও DNA অক্ষত"],
+   a:1,diff:"Hard",skill:"Applicational",ex:"নিউক্লিয়াস জিনগত নিয়ন্ত্রণ কেন্দ্র; অপসারণে ট্রান্সক্রিপশন/প্রোটিন নিয়ন্ত্রণ ভেঙে পড়ে।"},
+  {q:"একটি কোষে প্রচুর ক্ষুদ্র ভ্যাকিউল দেখা গেল। কোন মূল্যায়নটি সঠিক?",
+   options:["এটি পরিপক্ব উদ্ভিদকোষ","এটি তরুণ উদ্ভিদকোষ বা প্রাণীকোষের মতো অবস্থা","এটি মৃত কোষ","এটি ব্যাকটেরিয়া কোষ"],
+   a:1,diff:"Hard",skill:"Evaluating",ex:"তরুণ উদ্ভিদকোষে বহু ক্ষুদ্র ভ্যাকিউল থাকে যা পরে মিলিত হয়ে বড় ভ্যাকিউল হয়; প্রাণীকোষেও ছোট ভ্যাকিউল থাকতে পারে।"},
+  {q:"কোষঝিল্লি যদি সম্পূর্ণ অনাচার্য (non-selective) হয়ে যায়, সবচেয়ে বড় কার্যগত ঝুঁকি কী?",
+   options:["জিনগত পুনর্গঠন","অভ্যন্তরীণ সাম্যাবস্থা নষ্ট হয়ে কোষ মৃত্যু","শ্বাসক্রিয়া বেড়ে যাওয়া","কোষপ্রাচীর মোটা হওয়া"],
+   a:1,diff:"Hard",skill:"Evaluating",ex:"ঝিল্লি নির্বাচনী পারগম্য; অনাচার্য হলে আয়ন/পানি অনিয়ন্ত্রিতভাবে প্রবেশ‑বাহিরে কোষের হোমিওস্ট্যাসিস নষ্ট হয়।"},
+  {q:"একটি উদ্ভিদকোষে মাইটোকন্ড্রিয়া আছে কিন্তু ক্লোরোপ্লাস্ট নেই। সবচেয়ে সঠিক ব্যাখ্যা কোনটি?",
+   options:["কোষটি আলো‑বিহীন অঙ্গের (যেমন মূল) অংশ","কোষটি প্রাণী কোষ","কোষটি প্রোক্যারিওটিক","কোষটি মৃত"],
+   a:0,diff:"Hard",skill:"Evaluating",ex:"মূল/কন্দ/বীজের কিছু টিস্যুতে ক্লোরোপ্লাস্ট থাকে না, কিন্তু শ্বাসক্রিয়ার জন্য মাইটোকন্ড্রিয়া থাকে।"},
+  {q:"ক্রোমাটিন তন্তু ঘন হয়ে ক্রোমোজোমে রূপ নেওয়া কোন প্রয়োগগত ঘটনার সাথে সর্বাধিক সম্পর্কযুক্ত?",
+   options:["কোষভিত্তিক শ্বাসক্রিয়া","কোষ বিভাজন (মাইটোসিস/মিথোসিস)","প্লাজমোলাইসিস","অস্মোসিস"],
+   a:1,diff:"Hard",skill:"Applicational",ex:"বিভাজনের সময় ক্রোমাটিন ঘনীভূত হয়ে দৃশ্যমান ক্রোমোজোম হয়।"},
+  {q:"রাইবোজোম যদি ধ্বংস হয়ে যায়, কোষের কোন প্রক্রিয়া সরাসরি বন্ধ হবে?",
+   options:["লিপিড সংশ্লেষণ","প্রোটিন সংশ্লেষণ","ATP উৎপাদন","DNA প্রতিলিপি"],
+   a:1,diff:"Hard",skill:"Applicational",ex:"রাইবোজোম প্রোটিন সংশ্লেষণের স্থান।"},
+  {q:"প্রাণীকোষে বড় ভ্যাকিউল না থাকার ফলে কোন বৈশিষ্ট্যটি অর্জিত হয়েছে বলে মূল্যায়ন করবেন?",
+   options:["অতিনমনীয়তা ও আকৃতি পরিবর্তনের ক্ষমতা","ক্লোরোফিল উৎপাদন","কোষপ্রাচীর গঠন","অসীম শক্তি উৎপাদন"],
+   a:0,diff:"Hard",skill:"Evaluating",ex:"বড় ভ্যাকিউল না থাকায় প্রাণীকোষ বেশি নমনীয় এবং প্রয়োজনমতো আকৃতি বদলাতে পারে।"},
+  {q:"একটি কোষে যদি ক্লোরোপ্লাস্টের পরিবর্তে কেবল লিউকোপ্লাস্ট বেশি থাকে, কোষটি কোন কাজে বিশেষায়িত বলে ধরা যায়?",
+   options:["খাদ্য সংরক্ষণ (স্টার্চ/তেল)","শক্তি উৎপাদন (ATP)","রঞ্জক সৃষ্টি","জিনগত নিয়ন্ত্রণ"],
+   a:0,diff:"Hard",skill:"Applicational",ex:"লিউকোপ্লাস্ট বর্ণহীন, স্টার্চ/তেল/প্রোটিন সঞ্চয়ে ভূমিকা রাখে।"},
+  {q:"কোষের 'শক্তিঘর' হিসেবে মাইটোকন্ড্রিয়াকে মূল্যায়ন করার সবচেয়ে গ্রহণযোগ্য কারণ কী?",
+   options:["এখানে ক্লোরোফিল থাকে","এখানে ATP তৈরির প্রধান ধাপগুলো ঘটে","এখানে DNA থাকে বলে","এখানে বড় ভ্যাকিউল থাকে"],
+   a:1,diff:"Hard",skill:"Evaluating",ex:"কোষশ্বাসের প্রধান ধাপ ও অক্সিডেটিভ ফসফরাইলেশন মাইটোকন্ড্রিয়ায় ATP তৈরি করে।"},
+  {q:"একটি কোষে কোষপ্রাচীর, ক্লোরোপ্লাস্ট ও বড় ভ্যাকিউল একসাথে থাকলে কোন সিদ্ধান্তটি সবচেয়ে শক্ত ভিত্তির উপর দাঁড়ায়?",
+   options:["কোষটি অবশ্যই প্রাণীকোষ","কোষটি উদ্ভিদকোষ এবং ফটোসিন্থেটিক টিস্যুর অংশ","কোষটি প্রোক্যারিওটিক","কোষটি মৃত"],
+   a:1,diff:"Hard",skill:"Evaluating",ex:"এই তিন বৈশিষ্ট্য একত্রে শক্তভাবে উদ্ভিদকোষ, বিশেষত ফটোসিন্থেটিক টিস্যু নির্দেশ করে।"}
+];
+
+let bank=[...FULL_BANK];
+let mode="exam";
+let i=0;
+let selected=Array(bank.length).fill(null);
+let checked=Array(bank.length).fill(false);
+let flagged=Array(bank.length).fill(false);
+let perQSeconds=90, qRemaining=perQSeconds, qTimer=null;
+let totalSeconds=0, totalTimer=null;
+
+const S={autoNext:true,showExplain:false,negMark:true,perQTimer:true,soundFx:true};
+
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const qText=$("#qText"), optionsEl=$("#options"), explainEl=$("#explain");
+const qIndexEl=$("#qIndex"), qTotalEl=$("#qTotal"), progressBar=$("#progressBar");
+const timerTag=$("#timerTag"), diffTag=$("#diffTag"), skillTag=$("#skillTag");
+const attemptedStat=$("#attemptedStat"), correctStat=$("#correctStat"), wrongStat=$("#wrongStat"), accStat=$("#accStat");
+const attemptedBar=$("#attemptedBar"), correctBar=$("#correctBar"), wrongBar=$("#wrongBar"), accBar=$("#accBar");
+const timeTotalEl=$("#timeTotal"), netScoreEl=$("#netScore"), netPill=$("#netPill"), modePill=$("#modePill"), setPill=$("#setPill");
+const qTable=$("#qTable");
+
+function shuffle(arr){const a=[...arr];for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]];}return a;}
+function fmt(t){const m=String(Math.floor(t/60)).padStart(2,'0');const s=String(t%60).padStart(2,'0');return `${m}:${s}`;}
+function sound(type){
+  if(!S.soundFx) return;
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const o=ctx.createOscillator(), g=ctx.createGain();
+  o.connect(g); g.connect(ctx.destination);
+  o.type="sine";
+  o.frequency.value=type==="ok"?720:type==="bad"?220:440;
+  g.gain.value=0.0001;
+  g.gain.exponentialRampToValueAtTime(0.08,ctx.currentTime+0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.18);
+  o.start(); o.stop(ctx.currentTime+0.2);
+}
+function stats(){
+  const attempted=selected.filter(v=>v!==null).length;
+  const correct=bank.filter((b,idx)=>checked[idx]&&selected[idx]===b.a).length;
+  const wrong=bank.filter((b,idx)=>checked[idx]&&selected[idx]!==null&&selected[idx]!==b.a).length;
+  const acc=attempted?Math.round(correct/attempted*100):0;
+  let net=correct-(S.negMark?wrong*0.25:0); net=Math.round(net*100)/100;
+
+  attemptedStat.textContent=attempted; correctStat.textContent=correct; wrongStat.textContent=wrong; accStat.textContent=acc+"%";
+  attemptedBar.style.width=(attempted/bank.length*100)+"%";
+  correctBar.style.width=(correct/bank.length*100)+"%";
+  wrongBar.style.width=(wrong/bank.length*100)+"%";
+  accBar.style.width=acc+"%";
+  netScoreEl.textContent=net; netPill.textContent=net;
+
+  [...qTable.children].forEach((btn,idx)=>{
+    btn.classList.toggle("answered",selected[idx]!==null);
+    btn.classList.toggle("correct",checked[idx]&&selected[idx]===bank[idx].a);
+    btn.classList.toggle("wrong",checked[idx]&&selected[idx]!==null&&selected[idx]!==bank[idx].a);
+    btn.classList.toggle("flag",flagged[idx]);
+  });
+}
+function renderTable(){
+  qTable.innerHTML="";
+  bank.forEach((_,idx)=>{
+    const b=document.createElement("button");
+    b.className="qbtn"; b.textContent=idx+1;
+    b.onclick=()=>{i=idx; render();};
+    qTable.appendChild(b);
+  });
+}
+function setMode(m){
+  mode=m; modePill.textContent=m[0].toUpperCase()+m.slice(1);
+  $$(".navitem").forEach(n=>n.classList.toggle("active",n.dataset.mode===m));
+  $$("input[name=mode]").forEach(r=>r.checked=r.value===m);
+  render();
+}
+function startTotalTimer(){
+  if(totalTimer) clearInterval(totalTimer);
+  totalTimer=setInterval(()=>{totalSeconds++; timeTotalEl.textContent=fmt(totalSeconds);},1000);
+}
+function startPerQTimer(){
+  if(qTimer) clearInterval(qTimer);
+  qRemaining=perQSeconds;
+  timerTag.textContent=fmt(qRemaining);
+  if(!S.perQTimer){timerTag.textContent="--:--";return;}
+  qTimer=setInterval(()=>{
+    qRemaining--; timerTag.textContent=fmt(Math.max(0,qRemaining));
+    if(qRemaining<=0){
+      clearInterval(qTimer);
+      if(mode==="exam"&&selected[i]===null){
+        checked[i]=true; sound("bad"); flashBorder("bad");
+        if(S.autoNext) next(); else render();
+      }
+    }
+  },1000);
+}
+function flashBorder(type){
+  const card=$("#qCard");
+  card.style.boxShadow=type==="ok"?"0 0 0 2px rgba(85,242,166,.8), 0 0 25px rgba(85,242,166,.35)":
+                               "0 0 0 2px rgba(255,107,107,.8), 0 0 25px rgba(255,107,107,.35)";
+  setTimeout(()=>card.style.boxShadow="",500);
+}
+function render(){
+  const b=bank[i];
+  qText.textContent=b.q; diffTag.textContent=b.diff||"Hard"; skillTag.textContent=b.skill||"Evaluating";
+  qIndexEl.textContent=i+1; qTotalEl.textContent=bank.length; setPill.textContent=bank.length;
+  progressBar.style.width=((i)/bank.length*100)+"%";
+  explainEl.classList.remove("show"); explainEl.innerHTML=b.ex||"";
+  optionsEl.innerHTML="";
+  b.options.forEach((opt,idx)=>{
+    const d=document.createElement("div"); d.className="opt";
+    if(selected[i]===idx) d.classList.add("selected");
+    if(checked[i]){
+      if(idx===b.a) d.classList.add("correct");
+      else if(selected[i]===idx) d.classList.add("wrong");
+    }
+    d.innerHTML=`<div class="badge">${idx+1}</div><div>${opt}</div>`;
+    d.onclick=()=>selectOption(idx);
+    optionsEl.appendChild(d);
+  });
+  $("#flagBtn").textContent=flagged[i]?"Unflag":"Flag";
+  if(mode!=="exam"&&(S.showExplain||checked[i])) showExplain();
+  startPerQTimer(); stats(); drawMinimap();
+}
+function selectOption(idx){
+  if(mode==="review") return;
+  selected[i]=idx; sound("tap"); render();
+  if(mode==="practice"){ check(); if(S.autoNext) next(); }
+}
+function showExplain(){ explainEl.classList.add("show"); }
+function check(){
+  if(selected[i]===null) return;
+  checked[i]=true;
+  const ok=selected[i]===bank[i].a;
+  sound(ok?"ok":"bad"); flashBorder(ok?"ok":"bad");
+  if(S.showExplain||mode!=="exam") showExplain();
+  stats();
+}
+function next(){ if(i<bank.length-1){i++; render();} else finish(); }
+function prev(){ if(i>0){i--; render();} }
+function toggleFlag(){ flagged[i]=!flagged[i]; sound("tap"); render(); }
+function reviewFlaggedOnly(){
+  const ids=bank.map((_,idx)=>idx).filter(idx=>flagged[idx]);
+  if(!ids.length){alert("কোনো Flagged প্রশ্ন নেই।");return;}
+  const newBank=ids.map(idx=>bank[idx]); reset(newBank); setMode("review");
+}
+function finish(){ check(); openReport(); confetti(); }
+function reset(newBank=null){
+  if(newBank) bank=[...newBank];
+  i=0; selected=Array(bank.length).fill(null); checked=Array(bank.length).fill(false); flagged=Array(bank.length).fill(false);
+  totalSeconds=0; renderTable(); startTotalTimer(); render();
+}
+function randomSet(n){ const newBank=shuffle(FULL_BANK).slice(0,n); reset(newBank); setMode("exam"); }
+
+function openModal(id){ $(id).classList.add("show"); }
+function closeModals(){ $$(".modal-backdrop").forEach(m=>m.classList.remove("show")); }
+$("#openSettings").onclick=()=>openModal("#settingsModal");
+$("#openHelp").onclick=()=>openModal("#helpModal");
+$$("[data-close]").forEach(b=>b.onclick=closeModals);
+$$(".modal-backdrop").forEach(bg=>bg.addEventListener("click",e=>{if(e.target.classList.contains("modal-backdrop")) closeModals();}));
+
+function syncSettingsUI(){
+  $("#autoNext").checked=S.autoNext; $("#s_autoNext").checked=S.autoNext;
+  $("#showExplain").checked=S.showExplain; $("#s_showExplain").checked=S.showExplain;
+  $("#negMark").checked=S.negMark; $("#s_negMark").checked=S.negMark;
+  $("#perQTimer").checked=S.perQTimer; $("#s_perQTimer").checked=S.perQTimer;
+  $("#soundFx").checked=S.soundFx; $("#s_soundFx").checked=S.soundFx;
+}
+["autoNext","showExplain","negMark","perQTimer","soundFx"].forEach(k=>{
+  $("#"+k).onchange=e=>{S[k]=e.target.checked; syncSettingsUI(); render();};
+  $("#s_"+k).onchange=e=>{S[k]=e.target.checked; syncSettingsUI(); render();};
+});
+$$("input[name=mode]").forEach(r=>r.onchange=e=>setMode(e.target.value));
+$$(".navitem").forEach(n=>n.onclick=()=>setMode(n.dataset.mode));
+$("#restartBtn").onclick=()=>reset([...bank]);
+$("#prevBtn").onclick=prev; $("#nextBtn").onclick=next; $("#checkBtn").onclick=check;
+$("#flagBtn").onclick=toggleFlag; $("#finishBtn").onclick=finish; $("#reviewFlagged").onclick=reviewFlaggedOnly;
+$("#random10").onclick=()=>randomSet(10); $("#random15").onclick=()=>randomSet(15); $("#random20").onclick=()=>randomSet(20);
+$("#s_random10").onclick=()=>randomSet(10); $("#s_random15").onclick=()=>randomSet(15); $("#s_random20").onclick=()=>randomSet(20);
+$("#s_restoreAll").onclick=()=>reset([...FULL_BANK]);
+
+document.addEventListener("keydown",e=>{
+  if($$(".modal-backdrop.show").length){ if(e.key==="Escape") closeModals(); return; }
+  if(e.key>="1"&&e.key<="4") selectOption(Number(e.key)-1);
+  if(e.key==="ArrowRight") next();
+  if(e.key==="ArrowLeft") prev();
+  if(e.code==="Space"){e.preventDefault(); check();}
+  if(e.key.toLowerCase()==="f") toggleFlag();
+  if(e.key.toLowerCase()==="r") randomSet(bank.length);
+});
+
+const mini=$("#minimap"), mctx=mini.getContext("2d");
+function resizeMini(){ mini.width=mini.clientWidth*devicePixelRatio; mini.height=mini.clientHeight*devicePixelRatio; }
+window.addEventListener("resize",()=>{resizeMini(); drawMinimap();}); resizeMini();
+let miniTick=0;
+function drawMinimap(){
+  const w=mini.width, h=mini.height;
+  mctx.clearRect(0,0,w,h);
+  mctx.fillStyle="rgba(7,11,18,1)"; mctx.fillRect(0,0,w,h);
+  mctx.strokeStyle="rgba(83,227,255,0.18)"; mctx.lineWidth=1;
+  const step=24*devicePixelRatio;
+  for(let x=0;x<w;x+=step){mctx.beginPath();mctx.moveTo(x,0);mctx.lineTo(x,h);mctx.stroke();}
+  for(let y=0;y<h;y+=step){mctx.beginPath();mctx.moveTo(0,y);mctx.lineTo(w,y);mctx.stroke();}
+  const cols=Math.ceil(Math.sqrt(bank.length));
+  const rows=Math.ceil(bank.length/cols);
+  const pad=18*devicePixelRatio;
+  const cellW=(w-2*pad)/cols, cellH=(h-2*pad)/rows;
+
+  for(let idx=0; idx<bank.length; idx++){
+    const r=Math.floor(idx/cols), c=idx%cols;
+    const cx=pad+c*cellW+cellW/2, cy=pad+r*cellH+cellH/2;
+    const answered=selected[idx]!==null;
+    const ok=checked[idx]&&selected[idx]===bank[idx].a;
+    const bad=checked[idx]&&selected[idx]!==null&&selected[idx]!==bank[idx].a;
+    const size=(idx===i?7:5)*devicePixelRatio;
+
+    const grad=mctx.createRadialGradient(cx,cy,0,cx,cy,18*devicePixelRatio);
+    grad.addColorStop(0, idx===i?"rgba(83,227,255,0.8)":answered?"rgba(166,124,255,0.6)":"rgba(83,227,255,0.25)");
+    grad.addColorStop(1,"rgba(83,227,255,0)");
+    mctx.fillStyle=grad; mctx.beginPath(); mctx.arc(cx,cy,18*devicePixelRatio,0,Math.PI*2); mctx.fill();
+
+    mctx.fillStyle=ok?"rgba(85,242,166,0.95)":bad?"rgba(255,107,107,0.95)":answered?"rgba(166,124,255,0.9)":"rgba(147,164,199,0.7)";
+    mctx.beginPath(); mctx.arc(cx,cy,size,0,Math.PI*2); mctx.fill();
+  }
+
+  miniTick+=0.02;
+  const sweepX=(Math.sin(miniTick)+1)/2*w;
+  const sweep=mctx.createLinearGradient(sweepX-60,0,sweepX+60,0);
+  sweep.addColorStop(0,"rgba(83,227,255,0)");
+  sweep.addColorStop(0.5,"rgba(83,227,255,0.18)");
+  sweep.addColorStop(1,"rgba(83,227,255,0)");
+  mctx.fillStyle=sweep; mctx.fillRect(0,0,w,h);
+}
+function miniLoop(){ drawMinimap(); requestAnimationFrame(miniLoop); } miniLoop();
+
+const fx=$("#fx"), fctx=fx.getContext("2d");
+function resizeFx(){ fx.width=innerWidth*devicePixelRatio; fx.height=innerHeight*devicePixelRatio; }
+window.addEventListener("resize",resizeFx); resizeFx();
+let particles=[];
+function confetti(){
+  const n=160; particles=[];
+  for(let k=0;k<n;k++) particles.push({x:Math.random()*fx.width,y:-Math.random()*fx.height*0.3,vx:(Math.random()-0.5)*2*devicePixelRatio,vy:(Math.random()*3+2)*devicePixelRatio,r:(Math.random()*3+2)*devicePixelRatio,a:Math.random()*Math.PI*2,va:(Math.random()-0.5)*0.2});
+  let t=0;
+  const id=setInterval(()=>{
+    t++; fctx.clearRect(0,0,fx.width,fx.height);
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.a+=p.va;
+      fctx.save(); fctx.translate(p.x,p.y); fctx.rotate(p.a);
+      fctx.fillStyle=["#53E3FF","#5E8BFF","#A67CFF","#55F2A6","#F7C55A"][Math.floor(Math.random()*5)];
+      fctx.fillRect(-p.r,-p.r,p.r*2,p.r*2); fctx.restore();
+    });
+    particles=particles.filter(p=>p.y<fx.height+40);
+    if(t>120||!particles.length){clearInterval(id); fctx.clearRect(0,0,fx.width,fx.height);}
+  },16);
+}
+function openReport(){
+  const attempted=selected.filter(v=>v!==null).length;
+  const correct=bank.filter((b,idx)=>checked[idx]&&selected[idx]===b.a).length;
+  const wrong=bank.filter((b,idx)=>checked[idx]&&selected[idx]!==null&&selected[idx]!==b.a).length;
+  const acc=attempted?Math.round(correct/attempted*100):0;
+  let net=correct-(S.negMark?wrong*0.25:0); net=Math.round(net*100)/100;
+  alert(`✅ Exam Report\n-------------------------\nSet: ${bank.length} Q\nAttempted: ${attempted}\nCorrect: ${correct}\nWrong: ${wrong}\nAccuracy: ${acc}%\nNet Score: ${net}\nTime: ${fmt(totalSeconds)}\n-------------------------\nReview Mode থেকে ভুলগুলো দেখে নিন।`);
+}
+
+renderTable(); syncSettingsUI(); startTotalTimer(); render();
+</script>
+</body>
+</html>

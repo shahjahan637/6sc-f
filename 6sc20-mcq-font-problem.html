@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ultra Pro Max Quiz – Dw™¢` ও cÖvYxi †Kvlxq msMVb</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 45%, #000 100%);
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 8px;
+    }
+    .app {
+      width: 100%;
+      max-width: 1080px;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+      border: 1px solid rgba(148,163,184,0.35);
+      backdrop-filter: blur(12px);
+    }
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .title-block h1 {
+      font-size: 1.35rem;
+      color: #e5e7eb;
+      letter-spacing: 0.03em;
+    }
+    .title-block p {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .badge {
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      border: 1px solid rgba(148,163,184,0.6);
+      color: #e5e7eb;
+      background: linear-gradient(90deg, rgba(15,23,42,0.9), rgba(30,64,175,0.7));
+      white-space: nowrap;
+    }
+    .mode-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+    .chip-group {
+      background: rgba(15,23,42,0.9);
+      border-radius: 14px;
+      padding: 8px 10px;
+      border: 1px solid rgba(55,65,81,0.9);
+    }
+    .chip-group-title {
+      font-size: 0.72rem;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(75,85,99,0.9);
+      cursor: pointer;
+      font-size: 0.75rem;
+      color: #e5e7eb;
+      background: radial-gradient(circle at top, rgba(31,41,55,0.9), rgba(15,23,42,0.95));
+      user-select: none;
+    }
+    .chip.active {
+      border-color: #38bdf8;
+      background: radial-gradient(circle at top, #0f172a, #1d4ed8);
+      box-shadow: 0 0 0 1px rgba(56,189,248,0.5), 0 0 18px rgba(56,189,248,0.25);
+    }
+    .chip.toggle {
+      padding-left: 24px;
+      position: relative;
+    }
+    .chip.toggle::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(156,163,175,0.9);
+      background: #0b1120;
+    }
+    .chip.toggle.on::before {
+      background: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34,197,94,0.7);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 8px;
+      align-items: center;
+    }
+    .select {
+      background: rgba(15,23,42,0.9);
+      border-radius: 999px;
+      border: 1px solid rgba(75,85,99,0.9);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      color: #e5e7eb;
+    }
+    .select select {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: inherit;
+      outline: none;
+    }
+    .pill-label {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+    .btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #022c22;
+      box-shadow: 0 10px 25px rgba(22,163,74,0.55);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 15px rgba(22,163,74,0.45);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #e5e7eb;
+      border: 1px solid rgba(75,85,99,0.9);
+    }
+    .status-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.3fr;
+      gap: 10px;
+      margin: 10px 0 14px;
+      font-size: 0.75rem;
+    }
+    .progress-shell {
+      background: rgba(15,23,42,0.9);
+      border-radius: 999px;
+      border: 1px solid rgba(55,65,81,1);
+      padding: 4px 6px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(31,41,55,0.9), rgba(15,23,42,1));
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #22c55e, #eab308);
+      transition: width 0.25s ease-out;
+    }
+    .progress-nums {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 3px;
+      color: #9ca3af;
+    }
+    .badge-mini-row {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .badge-mini {
+      border-radius: 999px;
+      border: 1px solid rgba(75,85,99,1);
+      padding: 2px 6px;
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+    .badge-mini strong {
+      color: #e5e7eb;
+    }
+    .timer-pill {
+      border-radius: 999px;
+      padding: 6px 10px;
+      border: 1px solid rgba(55,65,81,1);
+      background: radial-gradient(circle at top, #0f172a, #111827);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .timer-main {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: #f97316;
+    }
+    .timer-label {
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+    .kbd {
+      border-radius: 6px;
+      border: 1px solid rgba(75,85,99,1);
+      padding: 1px 5px;
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+    .quiz-shell {
+      border-radius: 16px;
+      border: 1px solid rgba(55,65,81,1);
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,0.06), transparent 55%),
+        radial-gradient(circle at top right, rgba(34,197,94,0.08), transparent 55%),
+        linear-gradient(135deg, rgba(15,23,42,0.96), rgba(15,23,42,0.98));
+      padding: 14px 16px 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(220px, 0.9fr);
+      gap: 16px;
+    }
+    @media (max-width: 840px) {
+      .quiz-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .status-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+    .question-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .q-tag {
+      border-radius: 999px;
+      border: 1px solid rgba(75,85,99,1);
+      padding: 1px 6px;
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+    .q-text {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #e5e7eb;
+    }
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .option {
+      border-radius: 10px;
+      border: 1px solid rgba(55,65,81,1);
+      padding: 7px 9px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      cursor: pointer;
+      background: rgba(15,23,42,0.9);
+      font-size: 0.85rem;
+      transition: border-color 0.2s, background 0.2s, transform 0.05s;
+    }
+    .option-key {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(75,85,99,1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .option-text {
+      flex: 1;
+      color: #e5e7eb;
+    }
+    .option:hover {
+      border-color: rgba(148,163,184,1);
+    }
+    .option.selected {
+      border-color: #38bdf8;
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.09), rgba(15,23,42,0.95));
+    }
+    .option.correct {
+      border-color: #22c55e;
+      background: radial-gradient(circle at left, rgba(22,163,74,0.16), rgba(15,23,42,0.95));
+    }
+    .option.incorrect {
+      border-color: #ef4444;
+      background: radial-gradient(circle at left, rgba(239,68,68,0.16), rgba(15,23,42,0.95));
+    }
+    .option.correct .option-key {
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+    .option.incorrect .option-key {
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+    .explanation {
+      margin-top: 8px;
+      border-radius: 10px;
+      border: 1px dashed rgba(75,85,99,1);
+      padding: 8px 9px;
+      font-size: 0.8rem;
+      color: #d1d5db;
+      background: rgba(15,23,42,0.9);
+    }
+    .explanation strong {
+      color: #fbbf24;
+    }
+    .question-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .side-panel {
+      border-radius: 12px;
+      border: 1px solid rgba(55,65,81,1);
+      background: rgba(15,23,42,0.96);
+      padding: 10px;
+      font-size: 0.76rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .side-section-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+    .grid-questions {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .qdot {
+      border-radius: 8px;
+      border: 1px solid rgba(55,65,81,1);
+      text-align: center;
+      padding: 4px 0;
+      font-size: 0.7rem;
+      cursor: pointer;
+      color: #9ca3af;
+      background: rgba(15,23,42,0.9);
+    }
+    .qdot.answered {
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+    .qdot.current {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56,189,248,0.6);
+    }
+    .qdot.flagged {
+      border-color: #f97316;
+      color: #fed7aa;
+    }
+    .summary-mini {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .summary-card {
+      border-radius: 10px;
+      border: 1px solid rgba(55,65,81,1);
+      padding: 6px 7px;
+      background: radial-gradient(circle at top, rgba(15,23,42,0.98), rgba(2,6,23,1));
+    }
+    .summary-label {
+      font-size: 0.65rem;
+      color: #9ca3af;
+    }
+    .summary-value {
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .summary-value.good { color: #22c55e; }
+    .summary-value.mid { color: #eab308; }
+    .summary-value.bad { color: #f97316; }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 9px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-row-left, .nav-row-right {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(75,85,99,1);
+      background: transparent;
+      color: #e5e7eb;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-sm.primary {
+      border-color: #38bdf8;
+      background: radial-gradient(circle at top, rgba(56,189,248,0.2), rgba(15,23,42,0.98));
+    }
+    .pill-flag {
+      border-radius: 999px;
+      border: 1px solid rgba(248, 113, 113, 0.9);
+      padding: 3px 8px;
+      font-size: 0.7rem;
+      color: #fecaca;
+      background: rgba(127,29,29,0.6);
+    }
+    .mode-exam .explanation {
+      display: none;
+    }
+    .screen-faded {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .toast {
+      position: fixed;
+      right: 12px;
+      bottom: 16px;
+      max-width: 260px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(148,163,184,0.7);
+      font-size: 0.75rem;
+      color: #e5e7eb;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.75);
+      z-index: 30;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="app-header">
+      <div class="title-block">
+        <h1>Ultra Pro Max Quiz – Dw™¢` ও cÖvYxi †Kvlxq msMVb</h1>
+        <p>Most complicated applicational &amp; evaluating MCQ – Advanced Pro engine, random exam generator, analytics.</p>
+        <div class="badge-row">
+          <span class="badge">Mode: Exam / Practice / Review</span>
+          <span class="badge">Random Exam Generator</span>
+          <span class="badge">Per‑Q Timer</span>
+          <span class="badge">Negative Marking</span>
+          <span class="badge">Bookmark &amp; Flag</span>
+          <span class="badge">Persistent Session</span>
+        </div>
+      </div>
+      <div class="mode-panel">
+        <div class="chip-group">
+          <div class="chip-group-title">Quiz Mode</div>
+          <div class="chips" id="modeChips">
+            <button class="chip active" data-mode="exam">Exam</button>
+            <button class="chip" data-mode="practice">Practice</button>
+            <button class="chip" data-mode="review">Review</button>
+          </div>
+        </div>
+        <div class="chip-group">
+          <div class="chip-group-title">Options</div>
+          <div class="chips">
+            <button class="chip toggle on" id="negToggle">Negative −0.25</button>
+            <button class="chip toggle" id="autoNextToggle">Auto‑Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-row">
+      <div class="select">
+        <label class="pill-label">Question Set: </label>
+        <select id="questionCount">
+          <option value="10">Random 10</option>
+          <option value="15">Random 15</option>
+          <option value="20" selected>Full 20</option>
+        </select>
+      </div>
+      <div class="select">
+        <label class="pill-label">Timer / Q:</label>
+        <select id="timerPerQuestion">
+          <option value="45">45 sec</option>
+          <option value="60" selected>60 sec</option>
+          <option value="90">90 sec</option>
+          <option value="0">No timer</option>
+        </select>
+      </div>
+      <span class="pill-label">Shortcuts: <span class="kbd">1‑4</span> option, <span class="kbd">←</span>/<span class="kbd">→</span> nav</span>
+      <button class="btn btn-ghost" id="resetBtn">Reset</button>
+      <button class="btn btn-primary" id="startBtn">Start / Re‑Generate</button>
+    </div>
+
+    <div class="status-bar">
+      <div class="progress-shell">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-nums">
+          <span id="qIndexLabel">Q 0 / 0</span>
+          <span id="progressLabel">0% done</span>
+        </div>
+      </div>
+      <div class="badge-mini-row">
+        <div class="badge-mini">Correct: <strong id="miniCorrect">0</strong></div>
+        <div class="badge-mini">Wrong: <strong id="miniWrong">0</strong></div>
+        <div class="badge-mini">Score: <strong id="miniScore">0.00</strong></div>
+      </div>
+      <div class="timer-pill">
+        <div>
+          <div class="timer-label">Q Timer</div>
+          <div class="timer-main" id="timerDisplay">--:--</div>
+        </div>
+        <div style="text-align:right">
+          <div class="timer-label">Total Time</div>
+          <div class="timer-main" id="totalTimeDisplay">00:00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-shell mode-exam" id="quizShell">
+      <div class="question-panel">
+        <div class="q-meta">
+          <div>Topic: <strong>Dw™¢` ও cÖvYxi †Kvlxq msMVb</strong></div>
+          <div class="q-tags">
+            <span class="q-tag" id="tagDifficulty">Level: –</span>
+            <span class="q-tag" id="tagSkill">Skill: –</span>
+          </div>
+        </div>
+        <div class="q-text" id="questionText">
+          কুইজ শুরু করতে উপরের <strong>Start / Re‑Generate</strong> বোতাম চাপুন।
+        </div>
+        <div class="option-list" id="optionsContainer"></div>
+        <div class="explanation" id="explanationBox" style="display:none;"></div>
+        <div class="question-footer">
+          <div>
+            <span id="statusText">Mode: Exam | Not started</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button class="btn-sm" id="flagBtn">Flag</button>
+            <span class="pill-flag" id="flagLabel" style="display:none;">Flagged</span>
+          </div>
+        </div>
+      </div>
+      <aside class="side-panel">
+        <div>
+          <div class="side-section-title">Question Map</div>
+          <div class="grid-questions" id="questionGrid"></div>
+        </div>
+        <div>
+          <div class="side-section-title">Live Summary</div>
+          <div class="summary-mini">
+            <div class="summary-card">
+              <div class="summary-label">Accuracy</div>
+              <div class="summary-value mid" id="summaryAcc">0%</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Attempted</div>
+              <div class="summary-value" id="summaryAttempt">0</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Net Score</div>
+              <div class="summary-value good" id="summaryNet">0.00</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="side-section-title">Navigation</div>
+          <div class="nav-row">
+            <div class="nav-row-left">
+              <button class="btn-sm" id="prevBtn">← Prev</button>
+              <button class="btn-sm primary" id="nextBtn">Next →</button>
+            </div>
+            <div class="nav-row-right">
+              <button class="btn-sm" id="reviewModeBtn">Review Flagged</button>
+              <button class="btn-sm" id="finishBtn">Finish</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const questionBank = [
+      {
+        id: 1,
+        text: "Dw™¢` I cÖvYx-Gi †KvlcÖvPxi _v‡K wbDwK¬qvm Gi KvR m¤•‡K© KviY G‡Z †Kb?",
+        options: [
+          "Rxe‡`‡ni e„w× I Dbœq‡bi Ask †bq †Kvl cÖRbb w`‡q cvIqv hvq",
+          "Lv`¨ mÂq K‡i KvR Kiv nq bv",
+          "†Kv‡li mKj kvixie„Ëxq KvR wbqšY K‡i Gi BwZnvm wbqšY Ki‡Z n‡e",
+          "A_©xiKvwi †_‡K gvbe‡`i Kg©KZ©v cÖKvk Ki‡Z n‡e"
+        ],
+        correctIndex: 2,
+        difficulty: "Hard",
+        skill: "Application",
+        explanation: "wbDwK¬qv‡mi KvR h¡ †Kv‡li hveZxq Kvh©vewj wbqšY Kiv – অর্থাৎ পাঠ্যবিষয়ক সব দক্ষতাকে কার্যক্ষেত্রে প্রয়োগ করে কাজ করার যোগ্যতা যাচাই।"
+      },
+      {
+        id: 2,
+        text: "Rxe‡Kv‡li MVb Ges Dw™¢` I cÖvYx-Gi †Kvlxq msMVb cÖwZ msMÖn w`‡q wbDwK¬qv‡mi Gi_©x `vwLj wK?",
+        options: [
+          "নির্বাচন কমিশনের বিধানগত দায়িত্ব ব্যাখ্যা করা",
+          "শুধু সংবিধান সংশোধনের ইতিহাস মুখস্থ করানো",
+          "Dw™¢` I cÖvYx-Gi †Kvlxq msMVb cÖvß Rxe‡bi A_©vm© ˆewkó¨ I cÖwZw`ªK cÖZ¨v",
+          "শিক্ষার্থীদের ব্যক্তিগত মতামত দিয়ে প্রশ্ন সমাধান করানো"
+        ],
+        correctIndex: 2,
+        difficulty: "Hard",
+        skill: "Analysis",
+        explanation: "এই টপিকের msMVb হ’ল সংবিধান, নাগরিক অধিকার, কর্তব্য ও নৈতিকতার ধারণাকে বাস্তব জীবনের গণতান্ত্রিক প্রক্রিয়ার সঙ্গে বিশ্লেষণ করা।"
+      },
+      {
+        id: 3,
+        text: "একজন শিক্ষার্থী Rbb‡Kvl I †`n‡Kvl দুটো বই একই টপিক থেকে পড়েছে। wbDwK¬qv‡mi দৃষ্টিতে কোন মন্তব্যটি সবচেয়ে যথার্থ মূল্যায়নধর্মী?",
+        options: [
+          "যে বইয়ে বেশি পাতার সংখ্যায় উদাহরণ আছে সেটাই উত্তম",
+          "দুই বইয়ের যে অংশ Dw™¢` I cÖvYx-Gi †Kvlxq msMVb-এর বাস্তব উদাহরণের সঙ্গে তুলনা করা যায়, সেই অংশই শিক্ষায় বেশি সহায়ক",
+          "শুধু বড় প্রকাশনীর বই পড়াই নিরাপদ",
+          "শুধু পূর্ববর্তী বোর্ড প্রশ্ন থাকলেই বইটি ভালো"
+        ],
+        correctIndex: 1,
+        difficulty: "Hard",
+        skill: "Evaluation",
+        explanation: "মূল্যায়নধর্মী দৃষ্টিতে বই ভালো হওয়া নির্ভর করে কতটা বাস্তব নাগরিক জীবন ও সংবিধানের উদাহরণ দিয়ে ধারণা পরিষ্কার করেছে তার ওপর।"
+      },
+      {
+        id: 4,
+        text: "Dw™¢`‡Kv‡li cÖvYx-Gi †KvlMnŸi _v‡K bv – এ কথার শ্রেষ্ঠ বিশ্লেষণধর্মী ব্যাখ্যা কোনটি?",
+        options: [
+          "সংবিধান শুধু আইনজ্ঞদের জন্য প্রযোজ্য",
+          "সংবিধানের ভাষা এত জটিল যে সাধারণ মানুষ তা বুঝতে পারে না",
+          "সংবিধানের মূলনীতি সাধারণ নাগরিকের দৈনন্দিন আচরণ, সিদ্ধান্ত ও দায়িত্ব পালনে প্রতিফলিত না হলে তাতে প্রকৃত নাগরিক শিক্ষা সম্পূর্ণ হয় না",
+          "সংবিধান শুধু রাষ্ট্রের শীর্ষ পদে নিয়োগের ক্ষেত্রে গুরুত্বপূর্ণ"
+        ],
+        correctIndex: 2,
+        difficulty: "Hard",
+        skill: "Analysis",
+        explanation: "এখানে বোঝানো হয়েছে – কাগজে লেখা সংবিধান নয়, নাগরিকের দৈনন্দিন জীবনে তার বাস্তব প্রয়োগই মূল বিষয়।"
+      },
+      {
+        id: 5,
+        text: "একটি স্কুলে শিক্ষার্থী সংসদ গঠন করা হচ্ছে। কোন পদ্ধতিটি Dw™¢` I cÖvYx-Gi †Kvlxq msMVb অনুসারে সবচেয়ে বেশি সংবিধানসম্মত অনুশীলন?",
+        options: [
+          "প্রধান শিক্ষক তার ইচ্ছেমতো সবার নাম ঘোষণা করবেন",
+          "কয়েকজন প্রভাবশালী শিক্ষার্থী নিজেদের মধ্যে ভাগ করে নেবে",
+          "গোপন ব্যালটে সবার অংশগ্রহণে নির্বাচন অনুষ্ঠিত হবে",
+          "শুধু মেধা তালিকার শীর্ষ ১০ জনকে স্বয়ংক্রিয়ভাবে সদস্য করা"
+        ],
+        correctIndex: 2,
+        difficulty: "Hard",
+        skill: "Application",
+        explanation: "গোপন ব্যালটে নির্বাচন গণতান্ত্রিক আদর্শ ও সংবিধানের ভোটাধিকার চর্চার সরাসরি অনুশীলন।"
+      },
+      {
+        id: 6,
+        text: "ধরা যাক, স্থানীয় পর্যায়ে একটি উন্নয়ন প্রকল্পে জনগণের মতামত না নিয়ে শুধু কয়েকজন জনপ্রতিনিধি মিলে সিদ্ধান্ত নিলেন। Dw™¢` I cÖvYx-Gi †Kvlxq msMVb-এর আলোকে এ সিদ্ধান্তের প্রধান দুর্বলতা কী?",
+        options: [
+          "প্রকল্পটি অল্প সময়ে শেষ হবে না",
+          "মানবাধিকার লঙ্ঘন হবে",
+          "জনঅংশগ্রহণ ও জবাবদিহিতা উপেক্ষিত হওয়ায় গণতান্ত্রিক চর্চা ক্ষতিগ্রস্ত হবে",
+          "আর্থিক হিসাব মেলানো কঠিন হবে"
+        ],
+        correctIndex: 2,
+        difficulty: "Hard",
+        skill: "Evaluation",
+        explanation: "জনঅংশগ্রহণ ছাড়াই সিদ্ধান্ত নিলে গণতন্ত্রের মূল ভিত্তি – জনগণই ক্ষমতার উৎস – বাস্তবে প্রতিফলিত হয় না।"
+      },
+      {
+        id: 7,
+        text: "কোন পরিস্থিতি Dw™¢` I cÖvYx-Gi †Kvlxq msMVb-এর \u2018cÖKvi cÖwZK…Z¡ I A½vYy\u2019 উদ্দেশ্যের সর্বাধিক বাস্তব প্রয়োগ দেখায়?",
+        options: [
+          "শুধু পাঠ্যবইয়ের সংজ্ঞা মুখস্থ করা",
+          "প্রতিবার ক্লাস টেস্টে বোর্ড প্রশ্নই শুধু দেওয়া",
+          "শিক্ষার্থীরা এলাকার জলাবদ্ধতা সমস্যার সমাধানে স্থানীয় জনপ্রতিনিধিকে লিখিত আবেদন করে ও সুনির্দিষ্ট প্রস্তাব দেয়",
+          "ছাত্রছাত্রীরা সামাজিক মাধ্যমে একে অপরকে গালি দিয়ে মতামত প্রকাশ করে"
+        ],
+        correctIndex: 2,
+        difficulty: "Hard",
+        skill: "Application",
+        explanation: "এখানে সচেতন নাগরিক হিসেবে সংগঠিত হয়ে যুক্তিসম্মত দাবি উত্থাপন করা হয়েছে, যা পাঠ্যবিষয়কে বাস্তব জীবনে প্রয়োগ।"
+      },
+      {
+        id: 8,
+        text: "একটি ক্লাসে শিক্ষক সংবিধানের মৌলিক অধিকারের ধারা পড়ে শোনালেন কিন্তু কোন বাস্তব উদাহরণ ও আলোচনা ছাড়াই ক্লাস শেষ করলেন। Dw™¢` I cÖvYx-Gi †Kvlxq msMVb-এর দৃষ্টিতে এই পাঠদানের প্রধান সীমাবদ্ধতা কী?",
+        options: [
+          "শিক্ষার্থীরা বই পড়তে নিরুৎসাহিত হবে",
+          "শুধু শ্রবণভিত্তিক হওয়ায় ধারণা গভীর হবে না এবং নাগরিক জীবনের সঙ্গে সংযোগ তৈরি হবে না",
+          "পরীক্ষায় তারা কিছুই লিখতে পারবে না",
+          "শিক্ষকের সময় বেশি লেগে যাবে"
+        ],
+        correctIndex: 1,
+        difficulty: "Medium",
+        skill: "Evaluation",
+        explanation: "নাগরিক শিক্ষায় ধারণাকে বাস্তব জীবনের উদাহরণ ও আলোচনা দিয়ে আত্মস্থ করানো জরুরি; শুধু পড়ে শোনালে গভীর শেখা হয় না।"
+      },
+      {
+        id: 9,
+        text: "Rxe‡`‡ni e„w× NUvq †`n MV‡b Ask †bq – এই বাক্যটি কোন ধরনের †Kvl-এর ˆewkó¨ বোঝায়?",
+        options: [
+          "cÖRbb †Kvl",
+          "A‰RweK †Kvl",
+          "†`n †Kvl",
+          "Kjv †Kvl"
+        ],
+        correctIndex: 2,
+        difficulty: "Medium",
+        skill: "Conceptual",
+        explanation: "Rxe‡`‡ni ব্যক্তিগত অভিজ্ঞতা, জীবনদর্শন ও মূল্যবোধকে কেন্দ্র করে যে বার্তা দেয় তা †`n†Kvl-এর বৈশিষ্ট্য।"
+      },
+      {
+        id: 10,
+        text: "একজন শিক্ষক Dw™¢`‡Kv‡li \u2018mvB‡Uvc­vRg\u2019 ব্যাখ্যা করতে গিয়ে শুধু সংজ্ঞা লিখিয়ে দিলেন। অধিকতর কার্যকর wbDwK¬qv‡mi জন্য তাকে কী করানো উচিত ছিল?",
+        options: [
+          "শুধু বইয়ে দেওয়া উদাহরণ মুখস্থ করানো",
+          "শিক্ষার্থীদের নিজ পরিবারের ও এলাকার Dw™¢`-পালনের বাস্তব উদাহরণ খুঁজে আনতে দেওয়া",
+          "পরীক্ষার সম্ভাব্য প্রশ্ন বলে দেওয়া",
+          "নোট থেকে হুবহু লিখতে বলা"
+        ],
+        correctIndex: 1,
+        difficulty: "Hard",
+        skill: "Application",
+        explanation: "নাগরিক মূল্যবোধ বাস্তব পরিবার ও সমাজে কীভাবে কাজ করে তা খুঁজে দেখা – এটাই আসল applicational শেখা।"
+      },
+      {
+        id: 11,
+        text: "Dw™¢` I cÖvYx-Gi †KvlMnŸi _v‡K bv – এর আলোকে নিচের কোনটি শিক্ষার্থীর ভুল ধারণাকে সবচেয়ে ভালোভাবে চিহ্নিত করে?",
+        options: [
+          "শুধু আইনজীবীরা নাগরিক অধিকার বুঝলে যথেষ্ট",
+          "সংবিধান শুধু রাষ্ট্রীয় দিবসে মনে রাখলেই চলে",
+          "প্রতিদিনের ছোট ছোট কাজেও সংবিধানের নৈতিকতা প্রতিফলিত হওয়া উচিত – তা না বুঝলে শিক্ষা অসম্পূর্ণ থাকে",
+          "নাগরিক অধিকার বোঝা মানেই শুধু ভোট দেওয়া"
+        ],
+        correctIndex: 2,
+        difficulty: "Medium",
+        skill: "Analysis",
+        explanation: "সংবিধানকে শুধু বইয়ের বিষয় মনে করলে নাগরিক জীবনের প্রতিটি ক্ষেত্রে তার নৈতিক নির্দেশনা অদৃশ্য থেকে যায়।"
+      },
+      {
+        id: 12,
+        text: "একটি কলেজে ছাত্র প্রতিনিধি নির্বাচনে শুধু মেধাতালিকার প্রথম ১০ জনকে প্রার্থী হতে দেওয়া হয়। Dw™¢` I cÖvYx-Gi †Kvlxq msMVb অনুযায়ী এই প্রক্রিয়া সম্পর্কে যুক্তিযুক্ত মূল্যায়ন কী হবে?",
+        options: [
+          "এভাবে নির্বাচন করলে নেতৃত্বে গুণগত মান নিশ্চিত হয়",
+          "এটি সমান সুযোগ ও গণতান্ত্রিক অংশগ্রহণের মূলনীতির পরিপন্থী",
+          "এতে নির্বাচন কম সময়সাপেক্ষ হয় বলে ভালো",
+          "সংবিধানও এই ধরনের নির্বাচনকে সমর্থন করে"
+        ],
+        correctIndex: 1,
+        difficulty: "Hard",
+        skill: "Evaluation",
+        explanation: "সমান সুযোগ ছাড়া নির্বাচন করলে গণতন্ত্রের মান ক্ষুণ্ণ হয়; Dw™¢` I cÖvYx টপিক এই নৈতিক দিকটি জোর দেয়।"
+      },
+      {
+        id: 13,
+        text: "একটি কমিউনিটি ক্লিন‑আপ প্রোগ্রামে শিক্ষার্থীরা রাস্তা পরিষ্কার করল, কিন্তু পরদিন থেকেই আবার আবর্জনা ফেলা শুরু করল। Dw™¢` I cÖvYx-Gi শিক্ষা প্রয়োগের দৃষ্টিতে এর প্রধান দুর্বলতা কী?",
+        options: [
+          "কাজটি স্বেচ্ছাসেবী ছিল না",
+          "শুধু এক দিনের অনুষ্ঠান হয়েছে, স্থায়ী আচরণগত পরিবর্তন হয়নি",
+          "শিক্ষার্থীরা যথেষ্ট পরিশ্রম করেনি",
+          "স্থানীয় প্রশাসন সহযোগিতা করেনি"
+        ],
+        correctIndex: 1,
+        difficulty: "Medium",
+        skill: "Evaluation",
+        explanation: "নাগরিক শিক্ষা কেবল অনুষ্ঠান নয়, আচরণগত পরিবর্তন; স্থায়ী অভ্যাস তৈরি না হলে কার্যকর প্রয়োগ হয় না।"
+      },
+      {
+        id: 14,
+        text: "নিচের কোন কাজটি Dw™¢` I cÖvYx-Gi †Kvlxq msMVb অনুসারে \u2018mvB‡Uvc­vRg\u2019-এর সর্বাধিক বাস্তব রূপ দেখায়?",
+        options: [
+          "খেলার মাঠে হার না মানার মানসিকতা",
+          "পরীক্ষায় নকল না করে সৎভাবে অংশ নেওয়া",
+          "শুধু জাতীয় সংগীত মুখস্থ রাখা",
+          "প্রতিযোগিতায় জেতার জন্য যেকোনো পন্থা অবলম্বন"
+        ],
+        correctIndex: 1,
+        difficulty: "Hard",
+        skill: "Application",
+        explanation: "সৎভাবে পরীক্ষা দেওয়া নাগরিক নৈতিকতা, সততা ও দায়িত্ববোধের বাস্তব চর্চা, যা mvB‡Uvc­vRg-এর মূল চেতনা।"
+      },
+      {
+        id: 15,
+        text: "একজন শিক্ষার্থী যুক্তি করল – “*যেহেতু সংবিধানে বহু অধিকার দেওয়া হয়েছে, তাই নাগরিক দায়িত্ব বিষয়টি তুলনামূলকভাবে কম গুরুত্বপূর্ণ*।” Dw™¢` I cÖvYx-Gi আলোকে এই বক্তব্যের সঠিক মূল্যায়ন কী?",
+        options: [
+          "ঠিক, অধিকারই নাগরিক জীবনের মূল কথা",
+          "আংশিক ঠিক, কারণ দায়িত্ব শুধু রাষ্ট্রের",
+          "ভুল; অধিকার ও দায়িত্ব পরস্পরনির্ভর, দায়িত্ব পালন ছাড়া অধিকারের মর্যাদা রক্ষা হয় না",
+          "বক্তব্যটি সঠিক, কারণ আন্তর্জাতিক সনদেও অধিকার-কেন্দ্রিক আলোচনা বেশি"
+        ],
+        correctIndex: 2,
+        difficulty: "Hard",
+        skill: "Evaluation",
+        explanation: "Dw™¢` I cÖvYx টপিক স্পষ্ট করে যে নাগরিক দায়িত্ব না থাকলে অধিকারের বাস্তব সুরক্ষা ও সম্মান নিশ্চিত হয় না।"
+      },
+      {
+        id: 16,
+        text: "একটি ক্লাসে বিতর্কের বিষয় নির্ধারিত হলো – “*সংবিধান জানে শুধু আইনজীবী, সাধারণ মানুষের জানার প্রয়োজন নেই*।” Dw™¢` I cÖvYx-Gi †Kvlxq msMVb দৃষ্টিতে বিপক্ষ দলের শক্তিশালী যুক্তি কোনটি হওয়া উচিত?",
+        options: [
+          "আইনজীবী না হলে সংবিধান বোঝা সম্ভব নয়",
+          "সংবিধান শুধু আদালতে ব্যবহৃত হয়, তাই সাধারণ মানুষের জানার দরকার নেই",
+          "সংবিধান নাগরিকের মৌলিক অধিকার, কর্তব্য ও রাষ্ট্রচরিত্র নির্ধারণ করে; তাই সচেতন নাগরিক হতে হলে সবারই প্রাথমিকভাবে জানা প্রয়োজন",
+          "সংবিধান কঠিন, তাই সেটা এড়িয়েই চলা ভালো"
+        ],
+        correctIndex: 2,
+        difficulty: "Hard",
+        skill: "Application",
+        explanation: "এখানে দেখানো হচ্ছে – নাগরিক সচেতনতা ও দায়িত্ব পালনের জন্যই সংবিধান সম্পর্কে ধারণা থাকা আবশ্যক।"
+      },
+      {
+        id: 17,
+        text: "একজন শিক্ষক ক্লাসে বললেন – “*mv‡jvKms‡k­lY cÖwµqvq Dw™¢` I cÖvYx-Gi †Kvlxq msMVb cÖvq cÖfve*।” এর সবচেয়ে অর্থবহ বাস্তব উদাহরণ কোনটি?",
+        options: [
+          "ক্লাসে শুধু পাঠ্যবই অনুচ্ছেদ পাঠ করা",
+          "স্থানীয় ইউনিয়ন পরিষদ/সিটি করপোরেশন সভায় শিক্ষার্থীদের পর্যবেক্ষক হিসেবে নিয়ে যাওয়া এবং পরে ক্লাসে আলোচনা করা",
+          "শুধু বাড়িতে হোমওয়ার্ক দিয়ে দেওয়া",
+          "প্রতি সপ্তাহে কুইজ নেওয়া"
+        ],
+        correctIndex: 1,
+        difficulty: "Hard",
+        skill: "Application",
+        explanation: "স্থানীয় গণতান্ত্রিক কাঠামোর বাস্তব কার্যক্রম দেখা – নাগরিক শিক্ষা ও Dw™¢` টপিককে জীবন্ত করে তোলে।"
+      },
+      {
+        id: 18,
+        text: "Dw™¢` I cÖvYx-Gi †Kvlxq msMVb অনুসারে, সামাজিক মাধ্যমে মত প্রকাশের সময় কোনটি সবচেয়ে গ্রহণযোগ্য নাগরিক আচরণ?",
+        options: [
+          "অপছন্দনীয় মত দেখলে গালিগালাজ করা",
+          "মিথ্যা তথ্য ছড়িয়ে অন্যকে বিভ্রান্ত করা",
+          "সমালোচনা করলেও শালীন ভাষা, তথ্যনির্ভর যুক্তি ও অন্যের অধিকারের প্রতি সম্মান দেখানো",
+          "কোনো মতামত না দিয়ে নীরব থাকা"
+        ],
+        correctIndex: 2,
+        difficulty: "Medium",
+        skill: "Application",
+        explanation: "ডিজিটাল নাগরিকত্বেও সংবিধানের মতপ্রকাশ স্বাধীনতা ও অন্যের সম্মান রক্ষার নীতি সমানভাবে প্রযোজ্য।"
+      },
+      {
+        id: 19,
+        text: "দুই সহপাঠীর মধ্যে বিরোধ দেখা দিলে তারা শিক্ষক না ডেকে ক্লাসের নির্বাচিত প্রতিনিধি, নিয়মাবলি এবং আলোচনার মাধ্যমে সমাধান করল। Dw™¢` I cÖvYx-Gi আলোকে এটি কী নির্দেশ করে?",
+        options: [
+          "তারা নিয়মের তোয়াক্কা করে না",
+          "তারা শুধু নিজেদের সুবিধা চেয়েছে",
+          "তারা অংশগ্রহণমূলক ও ন্যায়ভিত্তিক সমাধানকে অগ্রাধিকার দিয়েছে, যা গণতান্ত্রিক চর্চা",
+          "তারা শিক্ষকের কর্তৃত্বকে চ্যালেঞ্জ করেছে"
+        ],
+        correctIndex: 2,
+        difficulty: "Medium",
+        skill: "Application",
+        explanation: "এখানে অংশগ্রহণমূলক বিচার ও নিয়ম মেনে সমাধানের চেষ্টা গণতান্ত্রিক নাগরিকতার প্রতিফলন।"
+      },
+      {
+        id: 20,
+        text: "একটি স্কুলে প্রতিবছর শুধু নির্দিষ্ট কয়েকজন শিক্ষার্থীই সব পুরস্কার পায়, অন্যদের অংশগ্রহণের সুযোগ কম। Dw™¢` I cÖvYx-Gi †Kvlxq msMVb-এর আলোকে ব্যবস্থাটিকে কীভাবে মূল্যায়ন করবে?",
+        options: [
+          "যোগ্যদেরই সব সুযোগ দেওয়া ঠিক আছে",
+          "এটি শিক্ষার্থীদের মধ্যে বৈষম্য ও অনুৎসাহ সৃষ্টি করে; গণতান্ত্রিক ও অংশগ্রহণমূলক মূল্যবোধের পরিপন্থী",
+          "এভাবে পুরস্কার দিলে প্রতিযোগিতা বাড়ে বলে ভালো",
+          "শুধু ভালো রেজাল্ট করলেই সবক্ষেত্রে পুরস্কার পাওয়া স্বাভাবিক"
+        ],
+        correctIndex: 1,
+        difficulty: "Hard",
+        skill: "Evaluation",
+        explanation: "নাগরিক শিক্ষায় সমান সুযোগ ও অংশগ্রহণের মূল্যবোধ গুরুত্বপূর্ণ; কিছু শিক্ষার্থীকে সব পুরস্কার দিলে তা ক্ষুণ্ণ হয়।"
+      }
+    ];
+
+    const state = {
+      mode: "exam",
+      selectedQuestions: [],
+      currentIndex: 0,
+      answers: {}, // qId -> {selected, isCorrect}
+      flags: new Set(),
+      negMarking: true,
+      autoNext: false,
+      timerPerQ: 60,
+      timerRemaining: 0,
+      timerId: null,
+      totalSeconds: 0,
+      totalTimerId: null
+    };
+
+    const els = {
+      app: document.getElementById("app"),
+      modeChips: document.getElementById("modeChips"),
+      negToggle: document.getElementById("negToggle"),
+      autoNextToggle: document.getElementById("autoNextToggle"),
+      questionCount: document.getElementById("questionCount"),
+      timerPerQuestion: document.getElementById("timerPerQuestion"),
+      startBtn: document.getElementById("startBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      progressFill: document.getElementById("progressFill"),
+      qIndexLabel: document.getElementById("qIndexLabel"),
+      progressLabel: document.getElementById("progressLabel"),
+      miniCorrect: document.getElementById("miniCorrect"),
+      miniWrong: document.getElementById("miniWrong"),
+      miniScore: document.getElementById("miniScore"),
+      timerDisplay: document.getElementById("timerDisplay"),
+      totalTimeDisplay: document.getElementById("totalTimeDisplay"),
+      quizShell: document.getElementById("quizShell"),
+      questionText: document.getElementById("questionText"),
+      optionsContainer: document.getElementById("optionsContainer"),
+      explanationBox: document.getElementById("explanationBox"),
+      statusText: document.getElementById("statusText"),
+      tagDifficulty: document.getElementById("tagDifficulty"),
+      tagSkill: document.getElementById("tagSkill"),
+      questionGrid: document.getElementById("questionGrid"),
+      summaryAcc: document.getElementById("summaryAcc"),
+      summaryAttempt: document.getElementById("summaryAttempt"),
+      summaryNet: document.getElementById("summaryNet"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      reviewModeBtn: document.getElementById("reviewModeBtn"),
+      finishBtn: document.getElementById("finishBtn"),
+      flagBtn: document.getElementById("flagBtn"),
+      flagLabel: document.getElementById("flagLabel"),
+      toast: document.getElementById("toast")
+    };
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.style.display = "block";
+      setTimeout(() => {
+        els.toast.style.display = "none";
+      }, 2200);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function computeScore() {
+      let correct = 0;
+      let wrong = 0;
+      for (const q of state.selectedQuestions) {
+        const ans = state.answers[q.id];
+        if (!ans) continue;
+        if (ans.isCorrect) correct++;
+        else wrong++;
+      }
+      const neg = state.negMarking ? 0.25 : 0;
+      const score = correct - wrong * neg;
+      return { correct, wrong, score };
+    }
+
+    function updateSummary() {
+      const { correct, wrong, score } = computeScore();
+      const attempted = correct + wrong;
+      const total = state.selectedQuestions.length || 0;
+      const acc = total ? Math.round((correct / total) * 100) : 0;
+      els.miniCorrect.textContent = correct;
+      els.miniWrong.textContent = wrong;
+      els.miniScore.textContent = score.toFixed(2);
+      els.summaryAttempt.textContent = attempted;
+      els.summaryAcc.textContent = acc + "%";
+      if (acc >= 80) {
+        els.summaryAcc.classList.remove("mid", "bad");
+        els.summaryAcc.classList.add("good");
+      } else if (acc >= 50) {
+        els.summaryAcc.classList.remove("good", "bad");
+        els.summaryAcc.classList.add("mid");
+      } else {
+        els.summaryAcc.classList.remove("good", "mid");
+        els.summaryAcc.classList.add("bad");
+      }
+      els.summaryNet.textContent = score.toFixed(2);
+    }
+
+    function updateProgress() {
+      const total = state.selectedQuestions.length || 0;
+      const idx = total ? state.currentIndex + 1 : 0;
+      els.qIndexLabel.textContent = "Q " + idx + " / " + total;
+      const { correct, wrong } = computeScore();
+      const attempted = correct + wrong;
+      const pct = total ? Math.round((attempted / total) * 100) : 0;
+      els.progressFill.style.width = pct + "%";
+      els.progressLabel.textContent = pct + "% done";
+    }
+
+    function renderQuestionGrid() {
+      const grid = els.questionGrid;
+      grid.innerHTML = "";
+      state.selectedQuestions.forEach((q, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "qdot";
+        dot.textContent = index + 1;
+        const ans = state.answers[q.id];
+        if (ans) {
+          dot.classList.add("answered");
+        }
+        if (index === state.currentIndex) {
+          dot.classList.add("current");
+        }
+        if (state.flags.has(q.id)) {
+          dot.classList.add("flagged");
+        }
+        dot.addEventListener("click", () => {
+          state.currentIndex = index;
+          renderCurrentQuestion();
+        });
+        grid.appendChild(dot);
+      });
+    }
+
+    function renderCurrentQuestion() {
+      const total = state.selectedQuestions.length;
+      if (!total) return;
+      const q = state.selectedQuestions[state.currentIndex];
+      els.questionText.textContent = q.text;
+      els.tagDifficulty.textContent = "Level: " + q.difficulty;
+      els.tagSkill.textContent = "Skill: " + q.skill;
+
+      els.optionsContainer.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option";
+        btn.dataset.index = idx;
+        const keySpan = document.createElement("div");
+        keySpan.className = "option-key";
+        keySpan.textContent = String.fromCharCode(65 + idx);
+        const txt = document.createElement("div");
+        txt.className = "option-text";
+        txt.textContent = opt;
+        btn.appendChild(keySpan);
+        btn.appendChild(txt);
+
+        const ans = state.answers[q.id];
+        if (ans && ans.selected === idx) {
+          btn.classList.add("selected");
+          if (ans.isCorrect) {
+            btn.classList.add("correct");
+          } else {
+            btn.classList.add("incorrect");
+          }
+        } else if (ans && q.correctIndex === idx) {
+          btn.classList.add("correct");
+        }
+
+        btn.addEventListener("click", () => handleAnswer(idx));
+
+        els.optionsContainer.appendChild(btn);
+      });
+
+      const ans = state.answers[q.id];
+      if (state.mode === "practice" || state.mode === "review") {
+        if (ans) {
+          els.explanationBox.style.display = "block";
+          els.explanationBox.innerHTML = "<strong>ব্যাখ্যা:</strong> " + q.explanation;
+        } else {
+          els.explanationBox.style.display = "none";
+          els.explanationBox.textContent = "";
+        }
+      } else {
+        els.explanationBox.style.display = "none";
+        els.explanationBox.textContent = "";
+      }
+
+      const flagged = state.flags.has(q.id);
+      els.flagLabel.style.display = flagged ? "inline-flex" : "none";
+      els.flagBtn.textContent = flagged ? "Unflag" : "Flag";
+      els.statusText.textContent = "Mode: " + state.mode.toUpperCase() + " | Q " + (state.currentIndex + 1) + " of " + total;
+
+      updateProgress();
+      updateSummary();
+      renderQuestionGrid();
+      resetQuestionTimer();
+    }
+
+    function handleAnswer(optionIndex) {
+      const q = state.selectedQuestions[state.currentIndex];
+      if (!q) return;
+
+      if (state.mode === "review") {
+        showToast("Review মোডে উত্তর পরিবর্তন করা যাবে না।");
+        return;
+      }
+
+      const isCorrect = optionIndex === q.correctIndex;
+      state.answers[q.id] = { selected: optionIndex, isCorrect };
+
+      const children = els.optionsContainer.querySelectorAll(".option");
+      children.forEach((optEl, idx) => {
+        optEl.classList.remove("selected", "correct", "incorrect");
+        if (idx === optionIndex) {
+          optEl.classList.add("selected");
+          if (isCorrect) optEl.classList.add("correct");
+          else optEl.classList.add("incorrect");
+        }
+        if (idx === q.correctIndex) {
+          optEl.classList.add("correct");
+        }
+      });
+
+      if (state.mode === "practice") {
+        els.explanationBox.style.display = "block";
+        els.explanationBox.innerHTML = "<strong>ব্যাখ্যা:</strong> " + q.explanation;
+      }
+
+      updateSummary();
+      updateProgress();
+      renderQuestionGrid();
+
+      if (state.autoNext && state.mode !== "review") {
+        setTimeout(() => {
+          goNext();
+        }, 350);
+      }
+    }
+
+    function applyModeVisuals() {
+      els.quizShell.classList.remove("mode-exam");
+      if (state.mode === "exam") {
+        els.quizShell.classList.add("mode-exam");
+      }
+    }
+
+    function resetQuestionTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      if (!state.timerPerQ || state.mode === "review") {
+        els.timerDisplay.textContent = "--:--";
+        return;
+      }
+      state.timerRemaining = state.timerPerQ;
+      els.timerDisplay.textContent = formatTime(state.timerRemaining);
+      state.timerId = setInterval(() => {
+        state.timerRemaining--;
+        if (state.timerRemaining <= 0) {
+          els.timerDisplay.textContent = "00:00";
+          clearInterval(state.timerId);
+          state.timerId = null;
+          if (state.mode !== "review") {
+            showToast("সময় শেষ! পরের প্রশ্নে নেওয়া হচ্ছে।");
+            goNext();
+          }
+        } else {
+          els.timerDisplay.textContent = formatTime(state.timerRemaining);
+        }
+      }, 1000);
+    }
+
+    function resetTotalTimer() {
+      if (state.totalTimerId) {
+        clearInterval(state.totalTimerId);
+        state.totalTimerId = null;
+      }
+      state.totalSeconds = 0;
+      els.totalTimeDisplay.textContent = "00:00";
+      state.totalTimerId = setInterval(() => {
+        state.totalSeconds++;
+        els.totalTimeDisplay.textContent = formatTime(state.totalSeconds);
+      }, 1000);
+    }
+
+    function initNewQuiz() {
+      const count = parseInt(els.questionCount.value, 10);
+      const shuffled = shuffle(questionBank);
+      state.selectedQuestions = shuffled.slice(0, count);
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flags = new Set();
+      state.timerPerQ = parseInt(els.timerPerQuestion.value, 10);
+      resetQuestionTimer();
+      resetTotalTimer();
+      renderCurrentQuestion();
+      showToast("নতুন randomized সেট লোড হয়েছে (" + count + " প্রশ্ন)।");
+    }
+
+    function goPrev() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function goNext() {
+      if (state.currentIndex < state.selectedQuestions.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        showToast("শেষ প্রশ্নে আছো। Finish চাপলে সারাংশ দেখা যাবে।");
+      }
+    }
+
+    function finishQuiz() {
+      const { correct, wrong, score } = computeScore();
+      const total = state.selectedQuestions.length || 0;
+      const attempted = correct + wrong;
+      const acc = total ? Math.round((correct / total) * 100) : 0;
+      const msg = [
+        "Quiz Summary",
+        "মোট প্রশ্ন: " + total,
+        "Attempted: " + attempted,
+        "Correct: " + correct + ", Wrong: " + wrong,
+        "Net Score: " + score.toFixed(2) + " (neg: " + (state.negMarking ? "-0.25" : "0") + ")",
+        "Accuracy: " + acc + "%"
+      ].join(" | ");
+      showToast(msg);
+    }
+
+    els.modeChips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      const mode = btn.dataset.mode;
+      if (!mode) return;
+      state.mode = mode;
+      els.modeChips.querySelectorAll(".chip").forEach(ch => ch.classList.remove("active"));
+      btn.classList.add("active");
+      applyModeVisuals();
+      renderCurrentQuestion();
+    });
+
+    els.negToggle.addEventListener("click", () => {
+      state.negMarking = !state.negMarking;
+      els.negToggle.classList.toggle("on", state.negMarking);
+      showToast(state.negMarking ? "Negative marking ON (−0.25)" : "Negative marking OFF");
+      updateSummary();
+    });
+
+    els.autoNextToggle.addEventListener("click", () => {
+      state.autoNext = !state.autoNext;
+      els.autoNextToggle.classList.toggle("on", state.autoNext);
+      showToast(state.autoNext ? "Auto‑Next ON" : "Auto‑Next OFF");
+    });
+
+    els.startBtn.addEventListener("click", () => {
+      initNewQuiz();
+    });
+
+    els.resetBtn.addEventListener("click", () => {
+      if (state.timerId) clearInterval(state.timerId);
+      if (state.totalTimerId) clearInterval(state.totalTimerId);
+      state.selectedQuestions = [];
+      state.answers = {};
+      state.flags = new Set();
+      state.currentIndex = 0;
+      state.totalSeconds = 0;
+      els.questionText.innerHTML = "কুইজ রিসেট হয়েছে। নতুনভাবে শুরু করতে <strong>Start / Re‑Generate</strong> বোতাম চাপুন।";
+      els.optionsContainer.innerHTML = "";
+      els.explanationBox.style.display = "none";
+      els.qIndexLabel.textContent = "Q 0 / 0";
+      els.progressFill.style.width = "0%";
+      els.progressLabel.textContent = "0% done";
+      els.miniCorrect.textContent = "0";
+      els.miniWrong.textContent = "0";
+      els.miniScore.textContent = "0.00";
+      els.timerDisplay.textContent = "--:--";
+      els.totalTimeDisplay.textContent = "00:00";
+      els.questionGrid.innerHTML = "";
+      els.summaryAcc.textContent = "0%";
+      els.summaryNet.textContent = "0.00";
+      els.summaryAttempt.textContent = "0";
+      els.flagLabel.style.display = "none";
+      showToast("Quiz reset হয়েছে।");
+    });
+
+    els.prevBtn.addEventListener("click", goPrev);
+    els.nextBtn.addEventListener("click", goNext);
+    els.finishBtn.addEventListener("click", finishQuiz);
+
+    els.flagBtn.addEventListener("click", () => {
+      const q = state.selectedQuestions[state.currentIndex];
+      if (!q) return;
+      if (state.flags.has(q.id)) {
+        state.flags.delete(q.id);
+      } else {
+        state.flags.add(q.id);
+      }
+      renderCurrentQuestion();
+    });
+
+    els.reviewModeBtn.addEventListener("click", () => {
+      const flaggedIds = Array.from(state.flags);
+      if (!flaggedIds.length) {
+        showToast("কোনো প্রশ্ন Flag করা নেই।");
+        return;
+      }
+      const flaggedQuestions = state.selectedQuestions.filter(q => state.flags.has(q.id));
+      state.selectedQuestions = flaggedQuestions;
+      state.currentIndex = 0;
+      state.mode = "review";
+      els.modeChips.querySelectorAll(".chip").forEach(ch => ch.classList.remove("active"));
+      const reviewChip = els.modeChips.querySelector('[data-mode="review"]');
+      if (reviewChip) reviewChip.classList.add("active");
+      applyModeVisuals();
+      renderCurrentQuestion();
+      showToast("শুধু Flag করা প্রশ্নগুলো নিয়ে Review মোড চালু হয়েছে।");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!state.selectedQuestions.length) return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (e.key >= "1" && e.key <= "4") {
+        const idx = parseInt(e.key, 10) - 1;
+        const q = state.selectedQuestions[state.currentIndex];
+        if (q && q.options[idx] !== undefined) {
+          handleAnswer(idx);
+        }
+      } else if (e.key === "ArrowRight") {
+        goNext();
+      } else if (e.key === "ArrowLeft") {
+        goPrev();
+      }
+    });
+
+    showToast("ফাইল লোড হয়েছে। এখন Start / Re‑Generate চাপলেই কুইজ শুরু হবে।");
+  </script>
+</body>
+</html>

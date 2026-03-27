@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ultra Max – বৈজ্ঞানিক প্রক্রিয়া ও পরিমাপ কুইজ</title>
+<style>
+:root{--bg:#0b0d12;--panel:#121523;--panel2:#171b2e;--text:#e7e9f3;--muted:#9aa3b2;--accent:#7aa2ff;--good:#3ddc97;--bad:#ff7a7a;--warn:#ffd36a;--radius:16px}
+[data-theme="light"]{--bg:#f4f6fb;--panel:#fff;--panel2:#f0f3fa;--text:#0f1220;--muted:#5b6472;--accent:#2d63ff;--good:#0ea96e;--bad:#e03b3b;--warn:#b77800}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:1100px;margin:0 auto;padding:18px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#9b7bff);display:grid;place-items:center;font-weight:900;color:#fff}
+h1{font-size:22px;margin:0}small,.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid #0002;border-radius:var(--radius);padding:14px}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:12px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button,select,input[type=number]{background:var(--panel2);color:var(--text);border:1px solid transparent;border-radius:12px;padding:9px 12px;font-weight:700;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}.btn-accent{background:var(--accent);color:#fff}.btn-ghost{background:transparent;border:1px solid var(--panel2)}
+.chip{padding:6px 8px;border-radius:999px;background:var(--panel2);font-size:12px;color:var(--muted)}
+.progress{height:10px;background:var(--panel2);border-radius:999px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,var(--accent),#a68bff);width:0%}
+.navlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px}.navbtn{padding:7px;border-radius:9px;text-align:center;background:var(--panel2);font-weight:800}
+.navbtn.active{outline:2px solid var(--accent)}.navbtn.done{background:#0002}.navbtn.flag{outline:2px dashed var(--warn)}
+.qtext{font-size:18px;line-height:1.55;margin:8px 0}.opt{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border-radius:12px;padding:10px;margin:8px 0;border:1px solid transparent}
+.opt input{margin-top:3px}.opt.selected{border-color:var(--accent)}.opt.correct{border-color:var(--good);box-shadow:0 0 0 1px var(--good) inset}.opt.wrong{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad) inset}
+.letter{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:900;background:#0002}.explain{margin-top:8px;font-size:14px;color:var(--muted)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.kpi .panel strong{font-size:22px}.hidden{display:none!important}
+.footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--muted);font-size:12px}.timer{font-variant-numeric:tabular-nums;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--panel2)}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand"><div class="logo">SCI</div><div><h1>Ultra Max – বৈজ্ঞানিক প্রক্রিয়া ও পরিমাপ</h1>
+<small class="muted">ফুল ইউনিক MCQ • 60 প্রশ্ন • র‍্যান্ডম এক্সাম • স্ট্যাটস/রিভিউ</small></div></div>
+<div class="row"><button id="themeBtn" class="btn-ghost">🌗 থিম</button><button id="resetBtn" class="btn-ghost">♻️ রিসেট</button></div></header>
+
+<section id="startScreen" class="panel"><h2 style="margin-top:0">শুরু করুন</h2>
+<div class="row" style="margin:6px 0 10px">
+<label class="chip"><input id="shuffleChk" type="checkbox" checked> প্রশ্ন শাফল</label>
+<label class="chip"><input id="instantChk" type="checkbox" checked> সাথে সাথে ফিডব্যাক</label>
+<label class="chip"><input id="timerChk" type="checkbox"> টাইমার</label>
+<label class="chip"><input id="negChk" type="checkbox"> নেগেটিভ মার্কিং</label></div>
+
+<div class="row" style="margin:6px 0 10px"><div class="muted">পরীক্ষার ধরন:</div>
+<select id="examLenSel"><option value="all">ফুল এক্সাম (60 Q)</option><option value="20">র‍্যান্ডম 20 Q</option><option value="40">র‍্যান্ডম 40 Q</option><option value="60">র‍্যান্ডম 60 Q</option></select>
+<div class="muted">টাইমার (মিনিট):</div><input id="timerMins" type="number" min="5" max="180" value="35" style="width:90px"/></div>
+
+<div class="row" style="margin-bottom:10px"><div class="muted">টপিক ফিল্টার:</div>
+<select id="topicSel" multiple size="6" style="min-width:280px; padding:8px"></select>
+<div class="muted" style="font-size:12px">Ctrl/⌘ ধরে একাধিক টপিক সিলেক্ট করুন</div></div>
+
+<div class="row"><button id="startBtn" class="btn-accent">🚀 স্টার্ট কুইজ</button>
+<button id="resumeBtn" class="btn-ghost hidden">▶️ রিজিউম</button>
+<button id="exportBankBtn" class="btn-ghost">⬇️ প্রশ্নব্যাংক (JSON)</button></div>
+<p class="muted" style="margin-top:8px">প্রগ্রেস অটো‑সেভ হবে।</p></section>
+
+<section id="quizScreen" class="grid hidden">
+<aside class="panel">
+<div class="row" style="justify-content:space-between"><div class="muted">প্রগ্রেস</div><div id="progText">0/0</div></div>
+<div class="progress"><div id="progBar"></div></div>
+<div class="row" style="justify-content:space-between;margin-top:8px"><div class="muted">টাইমার</div><div id="timerText" class="timer">∞</div></div>
+<div class="row" style="margin-top:8px"><button id="prevBtn">← আগের</button><button id="nextBtn">পরের →</button></div>
+<div class="row" style="margin-top:6px"><button id="flagBtn" class="btn-ghost">🚩 ফ্ল্যাগ</button><button id="clearBtn" class="btn-ghost">🧹 ক্লিয়ার</button></div>
+<h3 style="margin:12px 0 6px">জাম্প টু</h3><div id="navList" class="navlist"></div>
+<div style="margin-top:10px"><button id="submitBtn" class="btn-accent" style="width:100%">✅ সাবমিট</button></div>
+<p class="muted" style="font-size:12px;margin-top:6px">শর্টকাট: ← →, 1‑4, F, S</p>
+</aside>
+
+<main class="panel">
+<div class="row" style="justify-content:space-between">
+<div class="row"><span class="chip" id="catBadge">টপিক</span><span class="chip" id="diffBadge">Hard</span><span class="chip" id="qNumBadge">Q1</span></div>
+<div class="muted" id="markingBadge">+1 / 0</div>
+</div>
+<div class="qtext" id="qText"></div>
+<div id="optBox"></div>
+<div id="explainBox" class="explain hidden"></div>
+<div class="footer"><div id="saveStatus">Saved</div><div class="muted">Ultra Max Engine</div></div>
+</main></section>
+
+<section id="resultScreen" class="hidden">
+<div class="panel"><h2 style="margin-top:0">রেজাল্ট</h2>
+<div class="kpi">
+<div class="panel"><div class="muted">স্কোর</div><strong id="scoreKpi">0%</strong></div>
+<div class="panel"><div class="muted">সঠিক</div><strong id="correctKpi">0</strong></div>
+<div class="panel"><div class="muted">সময়</div><strong id="timeKpi">0:00</strong></div>
+</div>
+<div class="row" style="margin-top:8px">
+<button id="reviewBtn" class="btn-ghost">🧐 রিভিউ</button>
+<button id="exportBtn" class="btn-accent">⬇️ রেজাল্ট এক্সপোর্ট</button>
+<button id="homeBtn" class="btn-ghost">🏠 হোম</button>
+</div></div>
+<div id="analyticsPanel" class="panel hidden" style="margin-top:10px"></div>
+<div id="reviewList" class="panel hidden" style="margin-top:10px"></div>
+</section>
+</div>
+
+<script>
+const BANK = [{"q": "পরিমাপের একক প্রধানত কত প্রকার?", "options": {"A": "১", "B": "২", "C": "৩", "D": "৪"}, "answer": "B", "explain": "একক দুই প্রকার—মৌলিক ও যৌগিক।", "category": "একক", "difficulty": "Hard"}, {"q": "মৌলিক একক (Fundamental unit) বলতে বোঝায়—", "options": {"A": "দুই বা ততোধিক এককের সমন্বয়", "B": "অন্য কোনো এককের উপর নির্ভরশীল নয় এমন একক", "C": "শুধু দৈর্ঘ্য মাপার একক", "D": "ভগ্নাংশ মানবিশিষ্ট একক"}, "answer": "B", "explain": "স্বাধীন এককই মৌলিক একক।", "category": "একক", "difficulty": "Hard"}, {"q": "যৌগিক একক (Derived unit) হলো—", "options": {"A": "মিটার", "B": "কিলোগ্রাম", "C": "সেকেন্ড", "D": "নিউটন"}, "answer": "D", "explain": "নিউটন = kg·m/s², মৌলিক এককের সমন্বয়ে গঠিত।", "category": "একক", "difficulty": "Hard"}, {"q": "SI পদ্ধতিতে মৌলিক এককের সংখ্যা কত?", "options": {"A": "৩", "B": "৫", "C": "৭", "D": "৮"}, "answer": "C", "explain": "SI-তে ৭টি মৌলিক একক আছে।", "category": "SI মৌলিক একক", "difficulty": "Hard"}, {"q": "সব পদ্ধতিতেই সময়ের একক কী?", "options": {"A": "ঘণ্টা", "B": "মিনিট", "C": "সেকেন্ড", "D": "দিন"}, "answer": "C", "explain": "সময় পরিমাপের মৌলিক একক সেকেন্ড।", "category": "সময়", "difficulty": "Hard"}, {"q": "SI-তে দৈর্ঘ্যের মৌলিক একক—", "options": {"A": "সেন্টিমিটার", "B": "মিটার", "C": "কিলোমিটার", "D": "ইঞ্চি"}, "answer": "B", "explain": "দৈর্ঘ্যের SI একক মিটার (m)।", "category": "SI মৌলিক একক", "difficulty": "Hard"}, {"q": "SI-তে ভরের মৌলিক একক—", "options": {"A": "কিলোগ্রাম", "B": "গ্রাম", "C": "টন", "D": "পাউন্ড"}, "answer": "A", "explain": "ভরের SI একক কিলোগ্রাম (kg)।", "category": "SI মৌলিক একক", "difficulty": "Hard"}, {"q": "SI-তে তাপমাত্রার মৌলিক একক—", "options": {"A": "সেলসিয়াস", "B": "কেলভিন", "C": "ফারেনহাইট", "D": "জুল"}, "answer": "B", "explain": "তাপমাত্রার মৌলিক একক কেলভিন (K)।", "category": "SI মৌলিক একক", "difficulty": "Hard"}, {"q": "SI-তে পদার্থের পরিমাণের একক—", "options": {"A": "মোল", "B": "গ্রাম", "C": "লিটার", "D": "ক্যান্ডেলা"}, "answer": "A", "explain": "পদার্থের পরিমাণের মৌলিক একক মোল (mol)।", "category": "SI মৌলিক একক", "difficulty": "Hard"}, {"q": "SI-তে আলোক তীব্রতার মৌলিক একক—", "options": {"A": "লাক্স", "B": "লুমেন", "C": "ক্যান্ডেলা", "D": "নিউটন"}, "answer": "C", "explain": "আলোক তীব্রতার মৌলিক একক ক্যান্ডেলা (cd)।", "category": "SI মৌলিক একক", "difficulty": "Hard"}, {"q": "SI পদ্ধতি চালু হয় কোন সালে?", "options": {"A": "১৮৭৫", "B": "১৯৬০", "C": "১৯৭৬", "D": "১৮৬৮"}, "answer": "B", "explain": "SI পদ্ধতি ১৯৬০ সালে আনুষ্ঠানিকভাবে চালু হয়।", "category": "SI ইতিহাস", "difficulty": "Hard"}, {"q": "CGS পদ্ধতির মৌলিক এককগুলো কোনটি?", "options": {"A": "মিটার, কিলোগ্রাম, সেকেন্ড", "B": "সেন্টিমিটার, গ্রাম, সেকেন্ড", "C": "ফুট, পাউন্ড, সেকেন্ড", "D": "মিটার, গ্রাম, মিনিট"}, "answer": "B", "explain": "CGS=Centimeter–Gram–Second।", "category": "একক পদ্ধতি", "difficulty": "Hard"}, {"q": "FPS পদ্ধতির মৌলিক এককগুলো হল—", "options": {"A": "ফুট, পাউন্ড, সেকেন্ড", "B": "ফুট, পাউন্ড, মিনিট", "C": "ফুট, স্টোন, সেকেন্ড", "D": "ইঞ্চি, পাউন্ড, সেকেন্ড"}, "answer": "A", "explain": "FPS=Foot–Pound–Second।", "category": "একক পদ্ধতি", "difficulty": "Hard"}, {"q": "একটি বস্তুর যে স্থান দখল করে তাকে বলে—", "options": {"A": "ক্ষেত্রফল", "B": "আয়তন", "C": "ভর", "D": "ঘনত্ব"}, "answer": "B", "explain": "স্থান দখলের পরিমাণই আয়তন।", "category": "আয়তন", "difficulty": "Hard"}, {"q": "ক্ষেত্রফল ও আয়তনের মৌলিক পার্থক্য হলো—", "options": {"A": "ক্ষেত্রফল ১ মাত্রিক, আয়তন ৩ মাত্রিক", "B": "ক্ষেত্রফল ২ মাত্রিক, আয়তন ৩ মাত্রিক", "C": "ক্ষেত্রফল ৩ মাত্রিক, আয়তন ২ মাত্রিক", "D": "দুটিই ৩ মাত্রিক"}, "answer": "B", "explain": "ক্ষেত্রফল=দৈর্ঘ্য×প্রস্থ (২ মাত্রা), আয়তন=দৈর্ঘ্য×প্রস্থ×উচ্চতা (৩ মাত্রা)।", "category": "মাত্রা", "difficulty": "Hard"}, {"q": "ঘন সেন্টিমিটার (cm³/cc) কোন রাশি নির্দেশ করে?", "options": {"A": "দৈর্ঘ্য", "B": "ক্ষেত্রফল", "C": "আয়তন", "D": "ভর"}, "answer": "C", "explain": "cm³ বা cc হলো আয়তনের একক।", "category": "আয়তন", "difficulty": "Hard"}, {"q": "১ কিলোমিটার সমান কত মিটার?", "options": {"A": "১০০", "B": "৫০০", "C": "১০০০", "D": "১০০০০"}, "answer": "C", "explain": "১ km=১০০০ m।", "category": "রূপান্তর", "difficulty": "Hard"}, {"q": "১ সেন্টিমিটার সমান কত মিলিমিটার?", "options": {"A": "১", "B": "১০", "C": "১০০", "D": "১০০০"}, "answer": "B", "explain": "১ cm=১০ mm।", "category": "রূপান্তর", "difficulty": "Hard"}, {"q": "১ মেট্রিক টন সমান কত কুইন্টাল?", "options": {"A": "৫", "B": "১০", "C": "৫০", "D": "১০০"}, "answer": "B", "explain": "১ ton = ১০ quintal।", "category": "রূপান্তর", "difficulty": "Hard"}, {"q": "১ কুইন্টাল সমান কত কিলোগ্রাম?", "options": {"A": "১০", "B": "৫০", "C": "১০০", "D": "১০০০"}, "answer": "C", "explain": "১ quintal=১০০ kg।", "category": "রূপান্তর", "difficulty": "Hard"}, {"q": "অনিয়মিত কঠিন বস্তুর আয়তন নির্ণয়ে সর্বাধিক ব্যবহৃত পদ্ধতি—", "options": {"A": "স্কেল পদ্ধতি", "B": "স্থানচ্যুতি (Displacement) পদ্ধতি", "C": "ওজন পদ্ধতি", "D": "থার্মোমিটার পদ্ধতি"}, "answer": "B", "explain": "জল/তরলে ডুবিয়ে স্থানচ্যুতি থেকে আয়তন নির্ণয় করা হয়।", "category": "আয়তন নির্ণয়", "difficulty": "Hard"}, {"q": "মাপচোঙে জলস্তর 12 mL থেকে 19 mL হলে বস্তুর আয়তন কত?", "options": {"A": "5 mL", "B": "6 mL", "C": "7 mL", "D": "8 mL"}, "answer": "C", "explain": "আয়তন=19−12=7 mL=7 cm³।", "category": "আয়তন নির্ণয়", "difficulty": "Ultra"}, {"q": "একটি ঘনবস্তুর আয়তন নির্ণয়ে প্রয়োজনীয় মাত্রার সংখ্যা—", "options": {"A": "১", "B": "২", "C": "৩", "D": "৪"}, "answer": "C", "explain": "দৈর্ঘ্য, প্রস্থ ও উচ্চতা—৩ মাত্রা।", "category": "মাত্রা", "difficulty": "Hard"}, {"q": "পরিমাপের ক্ষেত্রে চোখের অবস্থান গুরুত্বপূর্ণ কারণ—", "options": {"A": "চোখ ছাড়া পরিমাপ সম্ভব নয়", "B": "চোখের ভুল অবস্থানে প্যারাল্যাক্স ত্রুটি হয়", "C": "চোখের অবস্থান একক বদলায়", "D": "চোখের অবস্থান তাপমাত্রা বাড়ায়"}, "answer": "B", "explain": "Parallax error এড়াতে চোখ স্কেলের উপর লম্বভাবে রাখতে হয়।", "category": "পরিমাপ ত্রুটি", "difficulty": "Ultra"}, {"q": "বৈজ্ঞানিক প্রক্রিয়ার প্রথম ধাপ—", "options": {"A": "উপাত্ত বিশ্লেষণ", "B": "সমস্যা শনাক্তকরণ", "C": "ফল প্রকাশ", "D": "পরীক্ষা"}, "answer": "B", "explain": "সমস্যা/প্রশ্ন শনাক্ত করাই প্রথম ধাপ।", "category": "বৈজ্ঞানিক পদ্ধতি", "difficulty": "Hard"}, {"q": "সমস্যা শনাক্তকরণের পর পরবর্তী ধাপ—", "options": {"A": "বিদ্যমান তথ্য সংগ্রহ", "B": "ফলাফল প্রকাশ", "C": "উপাত্ত বিশ্লেষণ", "D": "পরিমাপ"}, "answer": "A", "explain": "সমস্যার প্রেক্ষিতে বিদ্যমান তথ্য/তত্ত্ব সংগ্রহ করা হয়।", "category": "বৈজ্ঞানিক পদ্ধতি", "difficulty": "Hard"}, {"q": "বৈজ্ঞানিক পদ্ধতিতে অনুমিত সিদ্ধান্ত (Hypothesis) গ্রহণের পরের ধাপ—", "options": {"A": "পরীক্ষার পরিকল্পনা ও সম্পাদন", "B": "ফলাফল প্রকাশ", "C": "সমস্যা শনাক্তকরণ", "D": "তথ্য সংগ্রহ"}, "answer": "A", "explain": "Hypothesis পরীক্ষা করার জন্য পরিকল্পিত পরীক্ষা করা হয়।", "category": "বৈজ্ঞানিক পদ্ধতি", "difficulty": "Hard"}, {"q": "বৈজ্ঞানিক পদ্ধতির শেষ ধাপ—", "options": {"A": "উপাত্ত সংগ্রহ", "B": "উপাত্ত বিশ্লেষণ", "C": "ফলাফল/উপসংহার প্রকাশ", "D": "অনুমান গ্রহণ"}, "answer": "C", "explain": "শেষে ফলাফল প্রকাশ করা হয়।", "category": "বৈজ্ঞানিক পদ্ধতি", "difficulty": "Hard"}, {"q": "‘বৈজ্ঞানিক মনোভাব’ বলতে বোঝায়—", "options": {"A": "অন্ধ বিশ্বাস", "B": "যুক্তিপূর্ণ ও পর্যবেক্ষণভিত্তিক চিন্তা", "C": "কল্পনাপ্রবণতা", "D": "শুধু বই মুখস্থ"}, "answer": "B", "explain": "বৈজ্ঞানিক মনোভাব=যৌক্তিক, পরীক্ষণভিত্তিক চিন্তা।", "category": "বৈজ্ঞানিক মনোভাব", "difficulty": "Hard"}, {"q": "পরীক্ষণের ফল অনুমানের সাথে না মিললে কী করতে হয়?", "options": {"A": "পুরোনো অনুমান ধরে রাখতে হয়", "B": "নতুন অনুমান গ্রহণ করতে হয়", "C": "পরীক্ষা বন্ধ করতে হয়", "D": "ফলাফল প্রকাশ না করতে হয়"}, "answer": "B", "explain": "ফল না মিললে hypothesis সংশোধন/নতুন করে নিতে হয়।", "category": "বৈজ্ঞানিক পদ্ধতি", "difficulty": "Ultra"}, {"q": "প্রতিটি কাজে সঠিক পরিমাপ প্রয়োজন কারণ—", "options": {"A": "সময় নষ্ট হয়", "B": "সঠিক সিদ্ধান্ত ও নির্ভুল ফল পাওয়া যায়", "C": "শুধু পরীক্ষায় লাগে", "D": "শুধু দোকানে লাগে"}, "answer": "B", "explain": "নির্ভুল কাজ ও ফলের জন্য পরিমাপের প্রয়োজন।", "category": "পরিমাপের প্রয়োজনীয়তা", "difficulty": "Hard"}, {"q": "ক্ষেত্রফল (Area) এর SI একক—", "options": {"A": "m", "B": "m²", "C": "m³", "D": "cm³"}, "answer": "B", "explain": "Area এর একক বর্গমিটার।", "category": "ক্ষেত্রফল", "difficulty": "Hard"}, {"q": "আয়তন (Volume) এর SI একক—", "options": {"A": "m²", "B": "cm³", "C": "m³", "D": "L"}, "answer": "C", "explain": "Volume এর SI একক ঘনমিটার।", "category": "আয়তন", "difficulty": "Hard"}, {"q": "একটি কক্ষের ক্ষেত্রফল 40 m² এবং দৈর্ঘ্য 10 m হলে প্রস্থ কত?", "options": {"A": "2 m", "B": "3 m", "C": "4 m", "D": "5 m"}, "answer": "C", "explain": "প্রস্থ=40/10=4 m।", "category": "ক্ষেত্রফল", "difficulty": "Hard"}, {"q": "একটি বাক্সের দৈর্ঘ্য 25 cm, প্রস্থ 12 cm, উচ্চতা 6 cm হলে আয়তন কত?", "options": {"A": "1500 cm³", "B": "1800 cm³", "C": "2000 cm³", "D": "2500 cm³"}, "answer": "B", "explain": "V=25×12×6=1800 cm³।", "category": "আয়তন", "difficulty": "Hard"}, {"q": "সংক্ষিপ্তভাবে ‘cc’ এর অর্থ—", "options": {"A": "cubic centimeter", "B": "current count", "C": "center to center", "D": "critical condition"}, "answer": "A", "explain": "cc মানে cubic centimeter।", "category": "আয়তন", "difficulty": "Hard"}, {"q": "হাজার গ্রাম সমান—", "options": {"A": "১ কুইন্টাল", "B": "১ কিলোগ্রাম", "C": "১ টন", "D": "১০ কিলোগ্রাম"}, "answer": "B", "explain": "1000 g = 1 kg।", "category": "রূপান্তর", "difficulty": "Hard"}, {"q": "বৈজ্ঞানিক পদ্ধতির ধাপ মোট ৮টি বলা হয় কারণ—", "options": {"A": "পাঠ্যপুস্তকে তাই লেখা", "B": "সমস্যা থেকে ফল প্রকাশ পর্যন্ত পূর্ণ প্রক্রিয়া বোঝায়", "C": "প্রতি ধাপে একক লাগে", "D": "এটি আন্তর্জাতিক নিয়ম"}, "answer": "B", "explain": "বৈজ্ঞানিক অনুসন্ধানের সম্পূর্ণ চক্রকে ধাপে ধাপে ভাগ করা।", "category": "বৈজ্ঞানিক পদ্ধতি", "difficulty": "Ultra"}, {"q": "মিটার স্কেলে দৈর্ঘ্য মাপার সময় কীভাবে চোখ রাখতে হয়?", "options": {"A": "স্কেলের উপর তির্যকভাবে", "B": "স্কেলের সমান্তরালে", "C": "স্কেলের উপর লম্বভাবে (সোজা উপরে)", "D": "চোখ বন্ধ করে"}, "answer": "C", "explain": "Parallax ত্রুটি এড়াতে লম্বভাবে চোখ রাখতে হয়।", "category": "পরিমাপ ত্রুটি", "difficulty": "Hard"}, {"q": "তাপমাত্রা যদি SI মূল একক হয় তবে ডিগ্রি সেলসিয়াস কী ধরনের একক?", "options": {"A": "মৌলিক", "B": "যৌগিক", "C": "ব্যবহারিক/সহায়ক একক", "D": "অবৈজ্ঞানিক"}, "answer": "C", "explain": "SI মৌলিক একক K, ডিগ্রি সেলসিয়াস সহায়ক ব্যবহারিক একক।", "category": "SI মৌলিক একক", "difficulty": "Ultra"}, {"q": "একটি তরলের আয়তন মাপতে সবচেয়ে উপযোগী যন্ত্র—", "options": {"A": "মিটার স্কেল", "B": "মাপচোঙ", "C": "থার্মোমিটার", "D": "স্টপ ওয়াচ"}, "answer": "B", "explain": "তরলের আয়তন measuring cylinder দিয়ে মাপা হয়।", "category": "আয়তন নির্ণয়", "difficulty": "Hard"}, {"q": "একটি ঘনকাকার বস্তুর প্রতিটি বাহুর দৈর্ঘ্য 3 cm হলে আয়তন কত?", "options": {"A": "9 cm³", "B": "18 cm³", "C": "27 cm³", "D": "30 cm³"}, "answer": "C", "explain": "V=a³=3³=27 cm³।", "category": "আয়তন", "difficulty": "Hard"}, {"q": "বৈজ্ঞানিক পদ্ধতি শিক্ষার্থীদের কী শেখায়?", "options": {"A": "অন্ধঅনুকরণ", "B": "যুক্তি ও প্রমাণের ভিত্তিতে সিদ্ধান্ত", "C": "শুধু মুখস্থ করা", "D": "শুধু হিসাব"}, "answer": "B", "explain": "Evidence-based reasoning শেখায়।", "category": "বৈজ্ঞানিক মনোভাব", "difficulty": "Hard"}, {"q": "একটি মাপচোঙে 250 mL পানি আছে। বস্তু ডুবালে পানি 315 mL হলো। বস্তুর আয়তন কত?", "options": {"A": "55 mL", "B": "60 mL", "C": "65 mL", "D": "75 mL"}, "answer": "C", "explain": "315−250=65 mL=65 cm³।", "category": "আয়তন নির্ণয়", "difficulty": "Ultra"}, {"q": "SI একক ব্যবহারের প্রধান সুবিধা—", "options": {"A": "শুধু বিজ্ঞানীদের কাজে লাগে", "B": "বিশ্বব্যাপী একক মান হওয়ায় বিভ্রান্তি কমে", "C": "রূপান্তর কঠিন", "D": "পুরোনো পদ্ধতি"}, "answer": "B", "explain": "একক মান থাকায় গণনা ও যোগাযোগ সহজ।", "category": "SI", "difficulty": "Hard"}, {"q": "ক্ষেত্রফল 50 m² এবং প্রস্থ 5 m হলে দৈর্ঘ্য কত?", "options": {"A": "5 m", "B": "8 m", "C": "10 m", "D": "25 m"}, "answer": "C", "explain": "দৈর্ঘ্য=50/5=10 m।", "category": "ক্ষেত্রফল", "difficulty": "Hard"}, {"q": "1 cm³ সমান কত mL?", "options": {"A": "0.1 mL", "B": "1 mL", "C": "10 mL", "D": "100 mL"}, "answer": "B", "explain": "1 cm³ = 1 mL।", "category": "রূপান্তর", "difficulty": "Hard"}, {"q": "পরিমাপের ‘সঠিকতা’ (accuracy) বলতে বোঝায়—", "options": {"A": "বারবার একই মান পাওয়া", "B": "প্রকৃত মানের নিকটবর্তী হওয়া", "C": "দ্রুত মাপা", "D": "ভুল মান পাওয়া"}, "answer": "B", "explain": "Accuracy = true value-এর নিকট।", "category": "পরিমাপ ত্রুটি", "difficulty": "Ultra"}, {"q": "পরিমাপের ‘নির্ভুলতা’ (precision) বলতে বোঝায়—", "options": {"A": "প্রকৃত মানের নিকট", "B": "পুনরাবৃত্তিতে একই মান পাওয়া", "C": "শূন্য ত্রুটি", "D": "সহজ পদ্ধতি"}, "answer": "B", "explain": "Precision = repeatability।", "category": "পরিমাপ ত্রুটি", "difficulty": "Ultra"}, {"q": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 5 m ও প্রস্থ 3 m হলে ক্ষেত্রফল কত?", "options": {"A": "8 m²", "B": "15 m²", "C": "15 m³", "D": "16 m"}, "answer": "B", "explain": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।", "category": "ক্ষেত্রফল", "difficulty": "Hard"}, {"q": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 9 m ও প্রস্থ 9 m হলে ক্ষেত্রফল কত?", "options": {"A": "18 m²", "B": "81 m²", "C": "81 m³", "D": "36 m"}, "answer": "B", "explain": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।", "category": "ক্ষেত্রফল", "difficulty": "Ultra"}, {"q": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 9 m ও প্রস্থ 5 m হলে ক্ষেত্রফল কত?", "options": {"A": "14 m²", "B": "45 m²", "C": "45 m³", "D": "28 m"}, "answer": "B", "explain": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।", "category": "ক্ষেত্রফল", "difficulty": "Hard"}, {"q": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 9 m ও প্রস্থ 9 m হলে ক্ষেত্রফল কত?", "options": {"A": "18 m²", "B": "81 m²", "C": "81 m³", "D": "36 m"}, "answer": "B", "explain": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।", "category": "ক্ষেত্রফল", "difficulty": "Hard"}, {"q": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 3 m ও প্রস্থ 7 m হলে ক্ষেত্রফল কত?", "options": {"A": "10 m²", "B": "21 m²", "C": "21 m³", "D": "20 m"}, "answer": "B", "explain": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।", "category": "ক্ষেত্রফল", "difficulty": "Ultra"}, {"q": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 8 m ও প্রস্থ 3 m হলে ক্ষেত্রফল কত?", "options": {"A": "11 m²", "B": "24 m²", "C": "24 m³", "D": "22 m"}, "answer": "B", "explain": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।", "category": "ক্ষেত্রফল", "difficulty": "Hard"}, {"q": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 3 m ও প্রস্থ 2 m হলে ক্ষেত্রফল কত?", "options": {"A": "5 m²", "B": "6 m²", "C": "6 m³", "D": "10 m"}, "answer": "B", "explain": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।", "category": "ক্ষেত্রফল", "difficulty": "Hard"}, {"q": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 2 m ও প্রস্থ 8 m হলে ক্ষেত্রফল কত?", "options": {"A": "10 m²", "B": "16 m²", "C": "16 m³", "D": "20 m"}, "answer": "B", "explain": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।", "category": "ক্ষেত্রফল", "difficulty": "Ultra"}, {"q": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 6 m ও প্রস্থ 6 m হলে ক্ষেত্রফল কত?", "options": {"A": "12 m²", "B": "36 m²", "C": "36 m³", "D": "24 m"}, "answer": "B", "explain": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।", "category": "ক্ষেত্রফল", "difficulty": "Hard"}, {"q": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 6 m ও প্রস্থ 7 m হলে ক্ষেত্রফল কত?", "options": {"A": "13 m²", "B": "42 m²", "C": "42 m³", "D": "26 m"}, "answer": "B", "explain": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।", "category": "ক্ষেত্রফল", "difficulty": "Hard"}, {"q": "একটি আয়তক্ষেত্রের দৈর্ঘ্য 4 m ও প্রস্থ 8 m হলে ক্ষেত্রফল কত?", "options": {"A": "12 m²", "B": "32 m²", "C": "32 m³", "D": "24 m"}, "answer": "B", "explain": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।", "category": "ক্ষেত্রফল", "difficulty": "Ultra"}];
+const LS_KEY="ultra_scimeas_quiz_state_v2"; let state=null;
+const el=id=>document.getElementById(id);
+const startScreen=el("startScreen"), quizScreen=el("quizScreen"), resultScreen=el("resultScreen");
+const reviewList=el("reviewList"), analyticsPanel=el("analyticsPanel");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const uniqueTopics=()=>[...new Set(BANK.map(q=>q.category||"অন্য"))].sort();
+function saveState(){localStorage.setItem(LS_KEY,JSON.stringify(state)); el("saveStatus").textContent="Saved";}
+function loadState(){try{const r=localStorage.getItem(LS_KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+function clearState(){localStorage.removeItem(LS_KEY);}
+function bootTopics(){const sel=el("topicSel");sel.innerHTML="";uniqueTopics().forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;o.selected=true;sel.appendChild(o);});}
+const selectedTopics=()=>[...el("topicSel").selectedOptions].map(o=>o.value);
+
+function initNewAttempt(){
+  const useShuffle=el("shuffleChk").checked, instant=el("instantChk").checked, useTimer=el("timerChk").checked, useNeg=el("negChk").checked;
+  const minutes=Math.max(5,Math.min(180,parseInt(el("timerMins").value||"35",10)));
+  const examLen=el("examLenSel").value, topics=selectedTopics();
+  let pool=BANK.map((q,i)=>({q,i})).filter(x=>topics.includes(x.q.category||"অন্য")).map(x=>x.i);
+  if(pool.length===0) pool=BANK.map((_,i)=>i);
+  let order=useShuffle?shuffle(pool):pool.slice();
+  if(examLen!=="all"){const n=Math.min(parseInt(examLen,10),order.length); order=shuffle(order).slice(0,n);}
+  state={order,idx:0,answers:Array(order.length).fill(null),flags:Array(order.length).fill(false),startedAt:Date.now(),instant,useTimer,useNeg,durationMs:useTimer?minutes*60000:null,endedAt:null};
+  saveState();
+}
+const show=screen=>{startScreen.classList.add("hidden");quizScreen.classList.add("hidden");resultScreen.classList.add("hidden");screen.classList.remove("hidden");};
+function renderNav(){const nav=el("navList");nav.innerHTML="";state.order.forEach((qi,pos)=>{const b=document.createElement("button");b.className="navbtn";b.textContent=pos+1;b.onclick=()=>{state.idx=pos;renderQuestion();if(state.instant)showInstantFeedback();};nav.appendChild(b);});}
+function updateNavStyles(){[...el("navList").children].forEach((btn,pos)=>{btn.classList.toggle("active",pos===state.idx);btn.classList.toggle("done",state.answers[pos]!=null);btn.classList.toggle("flag",state.flags[pos]);});}
+function renderProgress(){const done=state.answers.filter(a=>a!=null).length;el("progText").textContent=`${done}/${state.order.length}`;el("progBar").style.width=`${(done/state.order.length)*100}%`;} 
+function currentQuestion(){const qPos=state.idx,qIndex=state.order[qPos];return {qPos,qIndex,item:BANK[qIndex]};} 
+function renderQuestion(){const {qPos,item}=currentQuestion();el("qNumBadge").textContent=`Q${qPos+1}`;el("catBadge").textContent=item.category||"অন্য";el("diffBadge").textContent=item.difficulty||"Hard";el("qText").textContent=item.q;el("markingBadge").textContent=state.useNeg?"+1 / −0.25":"+1 / 0";
+  const optBox=el("optBox");optBox.innerHTML="";const selected=state.answers[qPos];
+  Object.keys(item.options).forEach(L=>{const opt=document.createElement("label");opt.className="opt";
+    opt.innerHTML=`<div class="letter">${L}</div><div class="otext">${item.options[L]}</div><input type="radio" name="opt" value="${L}" style="margin-left:auto" ${selected===L?"checked":""}/>`;
+    opt.onclick=e=>{if(e.target.tagName.toLowerCase()==="input")return;opt.querySelector("input").checked=true;opt.querySelector("input").dispatchEvent(new Event("change"));};
+    opt.querySelector("input").onchange=e=>{state.answers[qPos]=e.target.value;if(state.instant)showInstantFeedback();renderProgress();updateNavStyles();saveState();};optBox.appendChild(opt);});
+  el("explainBox").classList.add("hidden");updateNavStyles();renderProgress();saveState();} 
+function showInstantFeedback(){const {qPos,item}=currentQuestion();const selected=state.answers[qPos];
+  [...el("optBox").children].forEach(opt=>{const v=opt.querySelector("input").value;opt.classList.remove("selected","correct","wrong");if(v===selected)opt.classList.add("selected");
+    if(selected!=null){if(v===item.answer)opt.classList.add("correct");else if(v===selected)opt.classList.add("wrong");}});
+  if(selected!=null){el("explainBox").textContent=item.explain||"";el("explainBox").classList.remove("hidden");}} 
+const nextQ=()=>{if(state.idx<state.order.length-1){state.idx++;renderQuestion();if(state.instant)showInstantFeedback();}};
+const prevQ=()=>{if(state.idx>0){state.idx--;renderQuestion();if(state.instant)showInstantFeedback();}};
+const clearAnswer=()=>{const {qPos}=currentQuestion();state.answers[qPos]=null;renderQuestion();};
+const toggleFlag=()=>{const {qPos}=currentQuestion();state.flags[qPos]=!state.flags[qPos];updateNavStyles();saveState();};
+let timerHandle=null; 
+function startTimerIfNeeded(){if(!state.useTimer){el("timerText").textContent="∞";return;}function tick(){const left=Math.max(0,state.durationMs-(Date.now()-state.startedAt));const m=Math.floor(left/60000),s=Math.floor((left%60000)/1000);
+    el("timerText").textContent=`${m}:${String(s).padStart(2,"0")}`;if(left<=0)submitQuiz();}tick();timerHandle=setInterval(tick,500);} 
+const stopTimer=()=>{if(timerHandle)clearInterval(timerHandle);timerHandle=null;};
+function scoreAttempt(){let correct=0,wrong=0;state.order.forEach((qi,pos)=>{const a=state.answers[pos];if(a==null)return;if(a===BANK[qi].answer)correct++;else wrong++;});
+  let score=correct;if(state.useNeg)score=correct-wrong*0.25;return {correct,wrong,score};} 
+function submitQuiz(){stopTimer();state.endedAt=Date.now();saveState();const {correct,wrong,score}=scoreAttempt();const pct=Math.round((score/state.order.length)*100);
+  el("scoreKpi").textContent=pct+"%";el("correctKpi").textContent=`${correct} ✔ / ${wrong} ✘ / ${state.order.length}`;
+  const ms=state.endedAt-state.startedAt,m=Math.floor(ms/60000),s=Math.floor((ms%60000)/1000);el("timeKpi").textContent=`${m}:${String(s).padStart(2,"0")}`;buildAnalytics();show(resultScreen);} 
+function buildReview(){reviewList.innerHTML="";state.order.forEach((qi,pos)=>{const it=BANK[qi],sel=state.answers[pos],ok=sel===it.answer;const card=document.createElement("div");card.className="panel";card.style.margin="10px 0";
+    card.innerHTML=`<div class="muted">${pos+1}. ${it.category||"অন্য"} • ${it.difficulty||""}</div><div style="font-size:17px;margin:6px 0">${it.q}</div>
+      <div class="muted">আপনার উত্তর: <b>${sel||"—"}</b> • সঠিক: <b>${it.answer}</b>
+      <span style="color:${ok?"var(--good)":"var(--bad)"};font-weight:900;margin-left:6px">${ok?"✔":"✘"}</span></div>
+      <div class="muted" style="margin-top:6px">${it.explain||""}</div>`;reviewList.appendChild(card);});} 
+function buildAnalytics(){const byCat={};state.order.forEach((qi,pos)=>{const it=BANK[qi],cat=it.category||"অন্য";byCat[cat]=byCat[cat]||{total:0,correct:0};byCat[cat].total++;if(state.answers[pos]===it.answer)byCat[cat].correct++;});
+  const rows=Object.entries(byCat).map(([c,st])=>{const acc=Math.round((st.correct/st.total)*100);return `<tr><td>${c}</td><td>${st.correct}/${st.total}</td><td>${acc}%</td></tr>`;}).join("");
+  analyticsPanel.innerHTML=`<h3 style="margin-top:0">টপিকভিত্তিক বিশ্লেষণ</h3><table><thead><tr><th>টপিক</th><th>সঠিক/মোট</th><th>একিউরেসি</th></tr></thead><tbody>${rows}</tbody></table>`;} 
+function exportJSON(){const payload={meta:{startedAt:state.startedAt,endedAt:state.endedAt,instant:state.instant,useTimer:state.useTimer,useNeg:state.useNeg,durationMs:state.durationMs},answers:state.answers,order:state.order,score:scoreAttempt()};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ultra_scimeas_result.json";a.click();URL.revokeObjectURL(url);} 
+function exportBank(){const blob=new Blob([JSON.stringify(BANK,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ultra_scimeas_bank.json";a.click();URL.revokeObjectURL(url);} 
+el("startBtn").onclick=()=>{initNewAttempt();show(quizScreen);renderNav();renderQuestion();startTimerIfNeeded();if(state.instant)showInstantFeedback();};
+el("resumeBtn").onclick=()=>{const saved=loadState();if(!saved||saved.endedAt)return;state=saved;show(quizScreen);renderNav();renderQuestion();startTimerIfNeeded();if(state.instant)showInstantFeedback();};
+el("exportBankBtn").onclick=exportBank;el("prevBtn").onclick=prevQ;el("nextBtn").onclick=nextQ;el("clearBtn").onclick=clearAnswer;el("flagBtn").onclick=toggleFlag;
+el("submitBtn").onclick=()=>{if(confirm("সাবমিট করবেন?"))submitQuiz();};
+el("reviewBtn").onclick=()=>{buildReview();reviewList.classList.toggle("hidden");analyticsPanel.classList.toggle("hidden",!reviewList.classList.contains("hidden"));if(!reviewList.classList.contains("hidden"))reviewList.scrollIntoView({behavior:"smooth"});};
+el("exportBtn").onclick=exportJSON;el("homeBtn").onclick=()=>show(startScreen);
+el("resetBtn").onclick=()=>{if(confirm("রিসেট করবেন?")){clearState();location.reload();}};
+el("themeBtn").onclick=()=>{const cur=document.documentElement.getAttribute("data-theme");const next=cur==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",next);localStorage.setItem("ultra_scimeas_theme",next);};
+window.addEventListener("keydown",e=>{if(quizScreen.classList.contains("hidden"))return;if(e.key==="ArrowRight")return nextQ();if(e.key==="ArrowLeft")return prevQ();
+  if(e.key.toLowerCase()==="f")return toggleFlag();if(e.key.toLowerCase()==="s")return submitQuiz();
+  if(["1","2","3","4"].includes(e.key)){const ops=[...el("optBox").querySelectorAll("input")];const i=parseInt(e.key,10)-1;if(ops[i])ops[i].click();}});
+(function boot(){const theme=localStorage.getItem("ultra_scimeas_theme")||"dark";document.documentElement.setAttribute("data-theme",theme);bootTopics();const saved=loadState();if(saved && !saved.endedAt)el("resumeBtn").classList.remove("hidden");})();
+</script></body></html>
